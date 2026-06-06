@@ -1,0 +1,3620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jebas weds Angel</title>
+<meta name="description" content="Wedding invitation of Jebas Godwin and Angel Jasmine.">
+<meta name="theme-color" content="#060E18">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --midnight: #060E18;
+  --navy: #0D1B2A;
+  --navy-mid: #122236;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #9E7A2E;
+  --ivory: #FDF8F0;
+  --ivory-dim: #EDE4D8;
+  --blush: #E8D5D0;
+  --blush-deep: #C4A49E;
+  --crimson: #7A1E2E;
+  --rose: #D4A5A0;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.75rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+
+
+body {
+  background: var(--midnight);
+  color: var(--ivory);
+  font-family: 'EB Garamond', serif;
+  overflow-x: hidden;
+  min-width: 320px;
+  cursor: default;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body.invite-locked {
+  overflow: hidden;
+}
+a, button { touch-action: manipulation; }
+button { font: inherit; }
+
+/* OPENING ENVELOPE */
+.envelope-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255,238,170,0.16), transparent 25%),
+    radial-gradient(circle at 28% 78%, rgba(122,30,46,0.16), transparent 34%),
+    radial-gradient(circle at 76% 72%, rgba(201,168,76,0.12), transparent 30%),
+    linear-gradient(155deg, #020609 0%, #07101c 48%, #130d05 100%);
+  perspective: 1800px;
+  overflow: hidden;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+  --intro-h: min(86svh, 760px);
+  --intro-w: min(92vw, calc(var(--intro-h) * 0.64), 470px);
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.envelope-intro.is-complete {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.intro-particles,
+.intro-particles::before,
+.intro-particles::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255,245,200,0.72) 0 1px, transparent 1.6px) 8% 12% / 120px 120px,
+    radial-gradient(circle, rgba(201,168,76,0.55) 0 1.2px, transparent 2px) 80% 18% / 160px 160px,
+    radial-gradient(circle, rgba(255,255,255,0.38) 0 0.8px, transparent 1.8px) 45% 70% / 140px 140px;
+  animation: introStarDrift 22s linear infinite;
+}
+.intro-particles::before { animation-duration: 30s; opacity: 0.55; transform: rotate(12deg); }
+.intro-particles::after { animation-duration: 18s; opacity: 0.4; transform: rotate(-8deg); }
+.envelope-scene {
+  width: var(--intro-w);
+  height: var(--intro-h);
+  display: grid;
+  place-items: center;
+  position: relative;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+.envelope-scene::before,
+.envelope-scene::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+}
+.envelope-scene::before {
+  width: 122%;
+  height: 42%;
+  bottom: 4%;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.22), rgba(201,168,76,0.07) 44%, transparent 72%);
+  filter: blur(18px);
+  transform: rotateX(68deg);
+}
+.envelope-scene::after {
+  inset: 5% -10% auto;
+  height: 46%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,245,205,0.12), transparent 70%);
+  filter: blur(10px);
+}
+.invitation-peek {
+  position: absolute;
+  width: calc(var(--intro-w) * 0.82);
+  min-height: calc(var(--intro-h) * 0.68);
+  padding: clamp(1.25rem, 3.7vw, 2rem) clamp(1rem, 3.4vw, 1.65rem);
+  border: 1px solid rgba(201,168,76,0.62);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(255,253,246,0.985), rgba(248,239,220,0.965)),
+    radial-gradient(circle at top, rgba(232,201,122,0.23), transparent 42%);
+  color: #1f1a12;
+  text-align: center;
+  box-shadow:
+    0 36px 95px rgba(0,0,0,0.5),
+    inset 0 0 0 7px rgba(201,168,76,0.12),
+    inset 0 0 60px rgba(122,30,46,0.055);
+  transform: translate3d(0, calc(var(--intro-h) * 0.22), -80px) scale(0.84) rotateX(8deg);
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    transform 1.35s var(--ease-luxury) 0.52s,
+    opacity 0.75s ease 0.48s,
+    filter 1.1s ease 0.48s;
+  will-change: transform, opacity;
+}
+.invitation-peek::before {
+  content: '';
+  position: absolute;
+  inset: clamp(0.55rem, 2vw, 0.85rem);
+  border: 1px solid rgba(158,122,46,0.36);
+  pointer-events: none;
+}
+.invitation-peek::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.4) 45%, transparent 58%);
+  transform: translateX(-125%);
+  opacity: 0.55;
+  transition: transform 1.2s ease 0.8s;
+  pointer-events: none;
+}
+.envelope-intro.is-open .invitation-peek {
+  transform: translate3d(0, calc(var(--intro-h) * -0.13), 90px) scale(1) rotateX(0);
+  opacity: 1;
+}
+.envelope-intro.is-open .invitation-peek::after {
+  transform: translateX(125%);
+}
+.peek-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #9E7A2E;
+  margin-bottom: 1rem;
+}
+.peek-salutation {
+  margin: 0 auto 0.75rem;
+  max-width: 18rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 3.2vw, 1.18rem);
+  line-height: 1.45;
+  color: #5b4631;
+}
+.peek-names {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.45rem, 6vw, 2.35rem);
+  line-height: 1.16;
+  color: #7A1E2E;
+}
+.peek-amp {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  color: #9E7A2E;
+  line-height: 0.85;
+}
+.peek-date {
+  margin-top: 1.2rem;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.72rem, 2.6vw, 0.92rem);
+  letter-spacing: 0.18em;
+  color: #4a3920;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+.peek-rule {
+  width: 72%;
+  height: 1px;
+  margin: 1.25rem auto;
+  background: linear-gradient(90deg, transparent, rgba(158,122,46,0.72), transparent);
+}
+.peek-verse {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  color: #5b4631;
+  line-height: 1.45;
+}
+.envelope {
+  position: relative;
+  width: var(--intro-w);
+  height: calc(var(--intro-w) * 1.46);
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 34px 44px rgba(0,0,0,0.5));
+  transition: transform 1.25s var(--ease-luxury);
+  will-change: transform;
+}
+.envelope-intro.is-open .envelope {
+  transform: translateY(calc(var(--intro-h) * 0.24)) rotateX(8deg) scale(0.95);
+}
+.envelope-back,
+.envelope-front,
+.envelope-left,
+.envelope-right,
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  backface-visibility: hidden;
+}
+.envelope-back {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(232,201,122,0.16), transparent 30%),
+    linear-gradient(145deg, #07111e, #14243a 52%, #070b12);
+  border: 1px solid rgba(232,201,122,0.36);
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.44), inset 0 1px rgba(255,255,255,0.08);
+}
+.envelope-front {
+  background:
+    linear-gradient(150deg, rgba(232,201,122,0.13), transparent 34%),
+    linear-gradient(30deg, #07111e, #132844 50%, #090f19);
+  clip-path: polygon(0 28%, 50% 64%, 100% 28%, 100% 100%, 0 100%);
+  border: 1px solid rgba(232,201,122,0.3);
+  z-index: 3;
+}
+.envelope-left {
+  clip-path: polygon(0 28%, 50% 64%, 0 100%);
+  background: linear-gradient(135deg, #07101c, #162941);
+  z-index: 4;
+}
+.envelope-right {
+  clip-path: polygon(100% 28%, 50% 64%, 100% 100%);
+  background: linear-gradient(225deg, #07101c, #13243a);
+  z-index: 4;
+}
+.envelope-flap {
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
+  background:
+    radial-gradient(circle at 50% 28%, rgba(232,201,122,0.18), transparent 38%),
+    linear-gradient(180deg, #182d47, #080f19);
+  border: 1px solid rgba(232,201,122,0.34);
+  transform-origin: 50% 0%;
+  z-index: 6;
+  transition: transform 1.15s var(--ease-luxury) 0.2s;
+  box-shadow: inset 0 18px 34px rgba(255,255,255,0.04), inset 0 -28px 45px rgba(0,0,0,0.3);
+  will-change: transform;
+}
+.envelope-intro.is-open .envelope-flap {
+  transform: rotateX(-176deg);
+}
+.seal-button {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: clamp(78px, calc(var(--intro-w) * 0.24), 112px);
+  height: clamp(78px, calc(var(--intro-w) * 0.24), 112px);
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  z-index: 8;
+  color: #351f09;
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.48));
+  transition: transform 0.35s var(--ease-luxury), filter 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.seal-button:hover {
+  transform: translate(-50%, -50%) scale(1.045);
+  filter: drop-shadow(0 16px 24px rgba(0,0,0,0.5)) drop-shadow(0 0 18px rgba(232,201,122,0.2));
+}
+.seal-half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.88s var(--ease-luxury), opacity 0.48s ease 0.34s;
+  will-change: transform, opacity;
+}
+.seal-half::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 200%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #fff5bd, transparent 12%),
+    linear-gradient(145deg, #7d5515, #f6d57c 36%, #b98525 66%, #ffe59b);
+  box-shadow: inset 0 0 0 2px rgba(72,42,8,0.34), inset 0 0 0 7px rgba(255,247,203,0.2);
+}
+.seal-left { left: 0; }
+.seal-right { right: 0; }
+.seal-left::before { left: 0; }
+.seal-right::before { right: 0; }
+.seal-monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  color: #321f08;
+  text-shadow: 0 1px rgba(255,255,255,0.32);
+  pointer-events: none;
+}
+.seal-button::after {
+  content: 'Tap to open';
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 14px);
+  transform: translateX(-50%);
+  width: max-content;
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.78;
+  animation: tapPrompt 1.8s ease-in-out infinite;
+}
+.envelope-intro.is-open .seal-left {
+  transform: translateX(calc(var(--intro-w) * -0.14)) translateY(-8px) rotate(-24deg);
+  opacity: 0;
+}
+.envelope-intro.is-open .seal-right {
+  transform: translateX(calc(var(--intro-w) * 0.14)) translateY(-8px) rotate(24deg);
+  opacity: 0;
+}
+.envelope-intro.is-open .seal-button {
+  pointer-events: none;
+}
+.intro-title {
+  position: absolute;
+  bottom: clamp(1rem, 5vw, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 520px);
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: rgba(253,248,240,0.78);
+  font-size: clamp(1rem, 4vw, 1.25rem);
+}
+@media (max-height: 680px) {
+  .envelope-intro {
+    --intro-h: min(83svh, 650px);
+    --intro-w: min(88vw, calc(var(--intro-h) * 0.61), 430px);
+  }
+  .intro-title { bottom: 0.75rem; }
+  .peek-verse { display: none; }
+}
+@media (max-width: 420px) {
+  .envelope-intro {
+    --intro-h: min(82svh, 660px);
+    --intro-w: min(90vw, calc(var(--intro-h) * 0.62));
+  }
+  .seal-button::after {
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+  }
+}
+@keyframes introStarDrift {
+  to { transform: translate3d(8%, 5%, 0) rotate(4deg); }
+}
+@keyframes tapPrompt {
+  0%,100% { opacity: 0.48; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(4px); }
+}
+
+/* ── SCROLL PROGRESS ── */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  z-index: 9999; width: 0%;
+  will-change: width;
+  transition: width 0.15s linear;
+  box-shadow: 0 0 8px var(--gold);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 3px; left: 0; right: 0; z-index: 900;
+  display: flex; justify-content: center;
+  gap: clamp(0.8rem, 2.5vw, 2.5rem);
+  padding: clamp(0.6rem,1.5vw,1rem) clamp(0.8rem,2vw,2rem);
+  max-width: 100vw;
+  background: linear-gradient(to bottom, rgba(6,14,24,0.92) 0%, transparent 100%);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.48rem, 1.1vw, 0.65rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold);
+  flex-wrap: wrap; backdrop-filter: blur(4px);
+}
+nav a {
+  color: var(--gold); text-decoration: none; opacity: 0.8;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+  min-width: 0;
+  text-align: center;
+}
+nav a:hover { opacity: 1; }
+
+/* LANGUAGE TOGGLE */
+#language-toggle {
+  position: fixed;
+  top: max(0.7rem, calc(env(safe-area-inset-top) + 0.55rem));
+  right: max(0.85rem, env(safe-area-inset-right));
+  z-index: 950;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: clamp(7.7rem, 16vw, 9.1rem);
+  height: 2.55rem;
+  padding: 0.18rem;
+  border: 1px solid rgba(232,201,122,0.46);
+  border-radius: 999px;
+  background: rgba(6,14,24,0.84);
+  color: var(--ivory-dim);
+  font-family: 'Cinzel', 'Noto Serif Tamil', serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+#language-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0.18rem;
+  width: calc(50% - 0.18rem);
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  box-shadow: 0 4px 16px rgba(201,168,76,0.34);
+  transform: translateX(0);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#language-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(232,201,122,0.72);
+  box-shadow: 0 16px 38px rgba(0,0,0,0.38), 0 0 20px rgba(201,168,76,0.13);
+}
+#language-toggle:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+#language-toggle[data-lang="ta"]::before {
+  transform: translateX(100%);
+}
+.language-option {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 100%;
+  color: rgba(253,248,240,0.7);
+  transition: color 0.22s ease;
+}
+#language-toggle[data-lang="en"] .language-option:first-child,
+#language-toggle[data-lang="ta"] .language-option:last-child {
+  color: #130d05;
+}
+.language-option:last-child {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: 0.76rem;
+  letter-spacing: 0;
+}
+body.lang-transition [data-i18n-active] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+[data-i18n-active] {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+html[lang="ta"] body {
+  font-family: 'Noto Serif Tamil', 'EB Garamond', serif;
+}
+html[lang="ta"] .section-label,
+html[lang="ta"] .family-role,
+html[lang="ta"] .event-name,
+html[lang="ta"] .detail-label,
+html[lang="ta"] nav,
+html[lang="ta"] .hero-date,
+html[lang="ta"] .couple-united,
+html[lang="ta"] .footer-date,
+html[lang="ta"] .cd-label {
+  font-family: 'Noto Serif Tamil', 'Cinzel', serif;
+  letter-spacing: 0.04em;
+}
+html[lang="ta"] nav {
+  letter-spacing: 0.02em;
+}
+html[lang="ta"] .section-title,
+html[lang="ta"] .blessing-verse,
+html[lang="ta"] .event-title,
+html[lang="ta"] .bio-name,
+html[lang="ta"] .footer-names {
+  font-family: 'Noto Serif Tamil', 'Cormorant Garamond', serif;
+}
+
+/* BACKGROUND MUSIC */
+#music-btn {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.45);
+  background: rgba(6,14,24,0.82);
+  color: var(--gold-light);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 950;
+  font-size: 1.25rem;
+  line-height: 1;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease,
+              color 0.28s ease,
+              background 0.28s ease;
+}
+#music-btn::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(232,201,122,0.3), transparent 64%);
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.28s ease;
+  z-index: -1;
+}
+#music-btn:hover { transform: translateY(-2px); }
+#music-btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+#music-btn.is-playing {
+  color: var(--ivory);
+  border-color: var(--gold-light);
+  background: rgba(36,27,8,0.88);
+  box-shadow: 0 10px 34px rgba(201,168,76,0.38), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+#music-btn.is-playing::before {
+  opacity: 1;
+  animation: musicPulse 2.5s ease-in-out infinite;
+}
+#music-btn.is-loading { cursor: wait; opacity: 0.78; }
+@keyframes musicPulse {
+  0%,100% { transform: scale(0.86); opacity: 0.35; }
+  50%     { transform: scale(1.1); opacity: 0.78; }
+}
+
+/* ── ROSE PETALS ── */
+.petal-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 800; overflow: hidden;
+}
+.petal {
+  position: absolute; top: -60px; opacity: 0;
+  will-change: transform, opacity;
+  animation: petalFall linear forwards;
+}
+@keyframes petalFall {
+  0%   { transform: translate3d(0,-60px,0) rotate(0deg);   opacity: 0; }
+  5%   { opacity: 0.65; }
+  90%  { opacity: 0.45; }
+  100% { transform: translate3d(60px,110vh,0) rotate(600deg); opacity: 0; }
+}
+@keyframes petalSway {
+  0%,100% { transform: translateX(0);  }
+  33%     { transform: translateX(22px);  }
+  66%     { transform: translateX(-16px); }
+}
+
+/* ── SECTION BASE ── */
+section { position: relative; }
+section,
+.section-inner,
+.family-card,
+.event-card,
+.detail-card,
+.romantic-quote,
+.couple-bio {
+  min-width: 0;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, #020609 0%, #060E18 20%, #0D1B2A 50%, #1A1000 80%, #2E1C00 100%);
+}
+#hero-cathedral {
+  width: 100%; max-width: 900px;
+  position: absolute; bottom: 0; left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 1; will-change: transform;
+}
+#hero-cathedral,
+#proposal-wrap {
+  display: none;
+}
+.cosmic-silhouette-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.95;
+}
+.cosmic-silhouette-stage::before {
+  content: '';
+  position: absolute;
+  inset: 8% 5% 0;
+  background:
+    radial-gradient(circle at 62% 42%, rgba(107,55,145,0.2), transparent 34%),
+    radial-gradient(circle at 35% 52%, rgba(34,101,160,0.18), transparent 35%),
+    radial-gradient(circle at 50% 78%, rgba(201,168,76,0.13), transparent 40%);
+  filter: blur(22px);
+  opacity: 0.72;
+  animation: cosmicAura 9s ease-in-out infinite alternate;
+}
+.cosmic-profile {
+  --mask-size: contain;
+  position: absolute;
+  width: min(54vw, 700px);
+  height: min(86svh, 710px);
+  isolation: isolate;
+  transform-origin: 50% 55%;
+}
+.cosmic-profile::before,
+.cosmic-profile::after,
+.cosmic-fill,
+.cosmic-glitter {
+  content: '';
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--mask) center / var(--mask-size) no-repeat;
+  mask: var(--mask) center / var(--mask-size) no-repeat;
+}
+.cosmic-profile::after {
+  z-index: 0;
+  inset: -8%;
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 44%, rgba(255,212,91,0.28), rgba(201,168,76,0.12) 36%, transparent 66%);
+  transform: scale(0.98);
+  filter: blur(16px);
+  opacity: 0.46;
+  animation: silhouetteGlow 4.8s ease-in-out infinite;
+}
+.cosmic-profile::before {
+  z-index: 1;
+  background:
+    linear-gradient(115deg, #8a5c16 0%, #fff5bb 16%, #c9902e 29%, #ffe99a 46%, #9e6f1e 62%, #fff3b0 78%, #c9902e 100%);
+  background-size: 240% 240%;
+  transform: scale(1.024);
+  filter:
+    drop-shadow(0 0 5px rgba(255,221,118,0.78))
+    drop-shadow(0 0 15px rgba(201,168,76,0.44));
+  animation: goldGlitter 4.5s linear infinite;
+}
+.cosmic-fill {
+  z-index: 2;
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255,245,210,0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 66% 32%, rgba(232,201,122,0.75) 0 1.4px, transparent 2.7px),
+    radial-gradient(circle at 48% 62%, rgba(255,255,255,0.85) 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 68%, rgba(204,109,255,0.42), transparent 25%),
+    radial-gradient(circle at 70% 28%, rgba(72,160,255,0.42), transparent 28%),
+    radial-gradient(circle at 54% 48%, rgba(243,197,83,0.22), transparent 32%),
+    linear-gradient(135deg, #050914 0%, #101d3c 36%, #36144b 62%, #061624 100%);
+  background-size:
+    160px 160px,
+    230px 230px,
+    190px 190px,
+    120% 120%,
+    130% 130%,
+    140% 140%,
+    100% 100%;
+  box-shadow: inset 0 0 42px rgba(0,0,0,0.58);
+  animation: galaxyDrift 18s ease-in-out infinite alternate;
+}
+.cosmic-glitter {
+  z-index: 3;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.95) 0 1px, transparent 1.8px) 0 0 / 56px 56px,
+    radial-gradient(circle, rgba(232,201,122,0.9) 0 1.1px, transparent 2px) 18px 24px / 82px 82px,
+    radial-gradient(circle, rgba(163,211,255,0.9) 0 0.8px, transparent 1.8px) 44px 12px / 104px 104px;
+  mix-blend-mode: screen;
+  opacity: 0.86;
+  animation: starDrift 15s linear infinite, starPulse 2.9s ease-in-out infinite alternate;
+}
+.profile-groom {
+  --mask: url('assets/silhouette-groom-mask.png');
+  left: clamp(-120px, -5vw, -48px);
+  bottom: -4svh;
+  width: min(43vw, 560px);
+  height: min(80svh, 660px);
+  opacity: 0.55;
+  transform: scaleX(-1) rotate(-1deg);
+}
+.profile-bride {
+  --mask: url('assets/silhouette-bride-mask.png');
+  --cosmic-art: url('assets/cosmic-bride-web.png');
+  right: clamp(-130px, -5vw, -46px);
+  bottom: -4svh;
+  width: min(54vw, 710px);
+  height: min(84svh, 710px);
+  opacity: 0.76;
+  transform: scaleX(-1) rotate(1deg);
+}
+.profile-groom {
+  --cosmic-art: url('assets/cosmic-groom-web.png');
+}
+.cosmic-profile {
+  background: var(--cosmic-art) center / contain no-repeat;
+  filter: none;
+  animation: profileFloat 8s ease-in-out infinite;
+}
+.cosmic-profile::before,
+.cosmic-profile::after,
+.cosmic-fill,
+.cosmic-glitter {
+  -webkit-mask: none;
+  mask: none;
+}
+.cosmic-fill,
+.cosmic-glitter {
+  display: none;
+}
+.cosmic-profile::before {
+  display: none;
+}
+.cosmic-profile::after {
+  inset: 0;
+  z-index: 1;
+  border-radius: 0;
+  background: var(--cosmic-art) center / contain no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.18;
+  filter: none;
+  transform: none;
+  animation: imageTwinkle 3.2s ease-in-out infinite alternate;
+}
+@media (max-width: 768px) {
+  html { scroll-padding-top: 5.75rem; }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, max-content));
+    justify-content: center;
+    row-gap: 0.35rem;
+    column-gap: 0.8rem;
+    padding: 0.52rem 0.55rem;
+    letter-spacing: 0.14em;
+  }
+  #hero {
+    min-height: 100svh;
+    padding-top: 4.25rem;
+  }
+  .cosmic-silhouette-stage {
+    opacity: 0.78;
+  }
+  .profile-groom {
+    left: -28vw;
+    bottom: 13svh;
+    width: 72vw;
+    height: 54svh;
+    opacity: 0.34;
+  }
+  .profile-bride {
+    right: -29vw;
+    bottom: 8svh;
+    width: 90vw;
+    height: 62svh;
+    opacity: 0.62;
+  }
+  #hero-content {
+    padding-top: 1.5rem;
+  }
+  .scripture-banner {
+    margin-bottom: 1.35rem;
+  }
+  #language-toggle {
+    top: max(3.55rem, calc(env(safe-area-inset-top) + 3.55rem));
+    width: 7.5rem;
+    height: 2.35rem;
+    font-size: 0.62rem;
+  }
+  .language-option:last-child {
+    font-size: 0.7rem;
+  }
+}
+@media (max-width: 420px) {
+  .profile-groom {
+    left: -36vw;
+    bottom: 17svh;
+    width: 78vw;
+    height: 50svh;
+  }
+  .profile-bride {
+    right: -39vw;
+    bottom: 9svh;
+    width: 102vw;
+    height: 60svh;
+  }
+}
+@keyframes cosmicAura {
+  from { transform: scale(0.96) translate3d(-1%, 1%, 0); opacity: 0.48; }
+  to   { transform: scale(1.04) translate3d(1%, -1%, 0); opacity: 0.82; }
+}
+@keyframes silhouetteGlow {
+  0%,100% { opacity: 0.34; transform: scale(0.96); }
+  50%     { opacity: 0.62; transform: scale(1.02); }
+}
+@keyframes profileFloat {
+  0%,100% { translate: 0 0; }
+  50%     { translate: 0 -10px; }
+}
+@keyframes imageTwinkle {
+  from { opacity: 0.08; }
+  to   { opacity: 0.24; }
+}
+@keyframes goldGlitter {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@keyframes galaxyDrift {
+  from { background-position: 0 0, 20px 12px, 12px 40px, 0% 0%, 100% 10%, 30% 80%, 0 0; }
+  to   { background-position: 44px 28px, -38px 44px, 50px -28px, 20% 10%, 70% 40%, 50% 30%, 0 0; }
+}
+@keyframes starDrift {
+  to { background-position: 90px 130px, -80px 96px, 120px -80px; }
+}
+@keyframes starPulse {
+  from { opacity: 0.48; }
+  to   { opacity: 0.95; }
+}
+#hero-content {
+  position: relative; z-index: 10; text-align: center;
+  padding: clamp(1rem,3vw,2rem); max-width: 800px; margin: 0 auto;
+}
+.scripture-banner {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(0.78rem, 1.6vw, 1.05rem); color: var(--gold-light);
+  letter-spacing: 0.07em; opacity: 0.9; margin-bottom: 2rem;
+  text-shadow: 0 0 20px rgba(201,168,76,0.35);
+  padding: 0 1rem;
+}
+.hero-names {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2rem, 7vw, 6rem);
+  color: var(--gold); line-height: 1.15;
+  text-shadow: 0 0 40px rgba(201,168,76,0.55), 0 0 80px rgba(201,168,76,0.18);
+  letter-spacing: 0.04em;
+}
+.hero-amp {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(2.5rem, 8vw, 7rem); color: var(--gold-light);
+  display: block; line-height: 0.9;
+}
+.hero-date {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.6rem, 1.5vw, 1rem);
+  letter-spacing: clamp(0.12em, 1.5vw, 0.35em);
+  color: var(--ivory-dim); margin-top: 1.5rem;
+  text-transform: uppercase;
+}
+.hero-location {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(0.9rem, 1.8vw, 1.3rem); color: var(--blush);
+  margin-top: 0.5rem; opacity: 0.85;
+}
+.scroll-hint {
+  position: absolute; bottom: 1.5rem; left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  font-family: 'Cinzel', serif; font-size: 0.58rem; letter-spacing: 0.2em; color: var(--gold);
+  will-change: transform, opacity;
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 0.35; transform: translate3d(-50%, 0, 0); }
+  50%      { opacity: 1;    transform: translate3d(-50%, 7px, 0); }
+}
+
+
+/* ── STARS ── */
+.stars-layer {
+  position: absolute; top: 0; left: 0; width: 100%; height: 60%;
+  z-index: 2; pointer-events: none;
+}
+
+/* ── GOTHIC DIVIDER ── */
+.gothic-divider { width: 100%; overflow: hidden; position: relative; z-index: 5; }
+.gothic-divider svg { width: 100%; display: block; }
+
+/* ── REVEAL ANIMATIONS (smooth cubic-bezier) ── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+              transform 0.85s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform, opacity;
+}
+.reveal.visible { opacity: 1; transform: translate3d(0,0,0); }
+
+.reveal-left {
+  opacity: 0; transform: translate3d(-32px, 0, 0);
+  transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+              transform 0.85s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform, opacity;
+}
+.reveal-right {
+  opacity: 0; transform: translate3d(32px, 0, 0);
+  transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+              transform 0.85s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform, opacity;
+}
+.reveal-left.visible,
+.reveal-right.visible { opacity: 1; transform: translate3d(0,0,0); }
+
+/* ── SECTION STYLES ── */
+.section-inner { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+.section-label {
+  font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--gold); opacity: 0.75;
+  display: block; text-align: center; margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  color: var(--gold); text-align: center;
+  line-height: 1.2; margin-bottom: 1rem;
+  text-shadow: 0 0 30px rgba(201,168,76,0.3);
+}
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  margin: 1rem auto 2.5rem;
+}
+.ornament-line { height: 1px; width: 80px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.ornament-cross { color: var(--gold); font-size: 1.1rem; }
+
+/* ── BLESSING ── */
+#blessing { background: var(--navy); }
+.blessing-verse {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem); color: var(--ivory);
+  text-align: center; line-height: 1.7; max-width: 700px; margin: 0 auto 1rem;
+}
+.verse-ref {
+  font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.2em;
+  color: var(--gold); text-align: center; margin-bottom: 3rem;
+}
+.family-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.15rem, 2.5vw, 2rem);
+  max-width: 940px; margin: 0 auto 3rem;
+  align-items: stretch;
+}
+@media(max-width:600px) { .family-grid { grid-template-columns: 1fr; } }
+.family-card {
+  text-align: center; padding: clamp(1.45rem, 2.8vw, 2rem);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(201,168,76,0.055), rgba(201,168,76,0.024));
+  box-shadow: 0 16px 38px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.35s ease, background 0.35s ease;
+  contain: paint;
+}
+.family-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232,201,122,0.42);
+  background: linear-gradient(180deg, rgba(201,168,76,0.082), rgba(201,168,76,0.036));
+}
+.family-role {
+  font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;
+  line-height: 1.7;
+}
+.family-name {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.12rem, 2vw, 1.28rem); color: var(--ivory);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.couple-big {
+  text-align: center; margin-top: 2rem;
+}
+.couple-big-names {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--gold);
+  line-height: 1.1;
+  text-shadow: 0 0 40px rgba(201,168,76,0.5);
+}
+.couple-big-amp {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(2.5rem, 6vw, 5rem); color: var(--gold-light); display: block;
+}
+.couple-united {
+  font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.3em;
+  color: var(--blush); text-transform: uppercase; margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+/* ── EVENTS ── */
+#events { background: var(--midnight); }
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem; margin-top: 3rem;
+  align-items: stretch;
+}
+.event-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(18,34,54,0.98), rgba(7,16,28,0.98));
+  border-radius: 7px;
+  padding: 2rem 1.75rem 2rem;
+  border: 1px solid rgba(201,168,76,0.2);
+  border-left: 2px solid var(--gold-dark);
+  min-height: 100%;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: transform 0.36s cubic-bezier(0.22,1,0.36,1), border-color 0.36s ease, box-shadow 0.36s ease;
+  contain: paint;
+}
+.event-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(232,201,122,0.46);
+  box-shadow: 0 28px 62px rgba(0,0,0,0.32), 0 0 28px rgba(201,168,76,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.event-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+}
+.event-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+.event-name {
+  font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.event-title {
+  font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--ivory);
+  margin-bottom: 1rem; font-weight: 600;
+}
+.event-detail {
+  font-family: 'EB Garamond', serif; font-size: clamp(1rem, 1.45vw, 1.08rem); color: var(--ivory-dim);
+  line-height: 1.7;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.event-time {
+  font-family: 'Cinzel', serif; font-size: clamp(0.76rem, 1.1vw, 0.84rem); letter-spacing: 0.08em;
+  color: var(--gold-light); margin-top: 1rem;
+  padding-top: 1rem; border-top: 1px solid rgba(201,168,76,0.2);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* ── COUPLE ── */
+#couple { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+.couple-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: start; margin-top: 3rem;
+}
+@media(max-width:760px) { .couple-layout { grid-template-columns: 1fr; } }
+.photo-frame {
+  position: relative; aspect-ratio: 3/4; max-width: 360px; margin: 0 auto;
+}
+.photo-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(145deg, #1a2a3a, #0d1822);
+  border: 1px solid rgba(201,168,76,0.3);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem;
+  position: relative; overflow: hidden;
+}
+.photo-inner::before {
+  content: ''; position: absolute; inset: 8px;
+  border: 1px solid rgba(201,168,76,0.15);
+  pointer-events: none;
+}
+.photo-placeholder-icon { font-size: 3.5rem; opacity: 0.4; }
+.photo-placeholder-text {
+  font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--gold); opacity: 0.6; text-align: center;
+}
+.frame-corner {
+  position: absolute; width: 30px; height: 30px;
+  border-color: var(--gold);
+}
+.fc-tl { top: -2px; left: -2px; border-top: 2px solid; border-left: 2px solid; }
+.fc-tr { top: -2px; right: -2px; border-top: 2px solid; border-right: 2px solid; }
+.fc-bl { bottom: -2px; left: -2px; border-bottom: 2px solid; border-left: 2px solid; }
+.fc-br { bottom: -2px; right: -2px; border-bottom: 2px solid; border-right: 2px solid; }
+
+.couple-bio { padding-top: 1rem; }
+.bio-name {
+  font-family: 'Cinzel Decorative', serif; font-size: 1.8rem; color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.bio-subtitle {
+  font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--blush); text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.bio-text {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--ivory-dim);
+  line-height: 1.8;
+}
+.romantic-quote {
+  grid-column: 1 / -1; text-align: center; margin-top: 2rem;
+  padding: 2.5rem; border: 1px solid rgba(201,168,76,0.2);
+  background: rgba(201,168,76,0.03);
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem); color: var(--ivory); line-height: 1.7;
+}
+.quote-attr {
+  font-style: normal; font-family: 'Cinzel', serif; font-size: 0.65rem;
+  letter-spacing: 0.2em; color: var(--gold); margin-top: 1rem; display: block;
+}
+
+/* ── RSVP ── */
+#rsvp {
+  background: linear-gradient(135deg, #04090F 0%, #06111C 50%, #0A0E05 100%);
+  text-align: center;
+}
+.rsvp-body {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1.2rem; color: var(--ivory-dim); max-width: 500px; margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.rsvp-deadline {
+  font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.2em;
+  color: var(--gold); margin-bottom: 2.5rem;
+}
+.btn-whatsapp {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  justify-content: center;
+  max-width: 100%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white; text-decoration: none;
+  font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 0.15em;
+  padding: 1.1rem 2.5rem; border: none; cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  transition: all 0.3s; text-transform: uppercase;
+  box-shadow: 0 10px 40px rgba(37,211,102,0.25);
+  text-align: center;
+  line-height: 1.35;
+}
+.btn-whatsapp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 50px rgba(37,211,102,0.4);
+}
+
+/* ── DETAILS ── */
+#details { background: var(--navy); }
+.details-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem); margin-top: 3rem;
+}
+.detail-card {
+  padding: clamp(1.65rem, 2.5vw, 2.15rem); background: rgba(201,168,76,0.04);
+  border: 1px solid rgba(201,168,76,0.15);
+  transition: border-color 0.3s, background 0.3s;
+  contain: paint;
+}
+.detail-card:hover {
+  border-color: rgba(201,168,76,0.4);
+  background: rgba(201,168,76,0.07);
+}
+.detail-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.detail-label {
+  font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+}
+.detail-title {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.18rem, 1.8vw, 1.32rem); color: var(--ivory);
+  margin-bottom: 0.5rem; font-weight: 600;
+}
+.detail-text {
+  font-family: 'EB Garamond', serif; font-size: clamp(1rem, 1.45vw, 1.08rem); color: var(--ivory-dim);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.hashtag-big {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.4rem; color: var(--gold-light);
+  overflow-wrap: anywhere;
+}
+
+/* ── COUNTDOWN ── */
+#countdown {
+  background: linear-gradient(180deg, #030810 0%, #060E18 45%, #04080D 100%);
+  text-align: center; position: relative; overflow: hidden;
+  padding: 4rem 0 5rem;
+}
+#countdown-canvas {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1;
+  will-change: contents;
+}
+
+/* ── ROYAL LAMPS ── */
+.lamp-wrap {
+  position: absolute; top: 0; bottom: 0;
+  width: clamp(72px, 10.5vw, 132px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 4; pointer-events: none;
+}
+.lamp-wrap.lamp-left  { left: 0; }
+.lamp-wrap.lamp-right { right: 0; }
+.lamp-wrap::before {
+  content: '';
+  position: absolute; top: 0; bottom: 0; width: 80%; left: 10%;
+  background: radial-gradient(ellipse at 50% 38%, rgba(255,195,55,0.11) 0%, rgba(201,168,76,0.04) 55%, transparent 75%);
+  will-change: opacity;
+  animation: lampBreath 3.2s ease-in-out infinite;
+}
+@keyframes lampBreath {
+  0%,100% { opacity: 0.55; }
+  50%     { opacity: 1;    }
+}
+.lamp-floor-glow {
+  position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+  width: 145%; height: 88px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.2) 0%, transparent 65%);
+  will-change: opacity;
+  animation: lampBreath 3.2s ease-in-out infinite;
+}
+.lamp-svg {
+  width: clamp(66px, 9.8vw, 120px); height: auto;
+  position: relative; z-index: 5; display: block;
+}
+.lamp-svg { display: none; }
+.royal-lamp {
+  position: relative;
+  z-index: 5;
+  width: clamp(66px, 9.6vw, 118px);
+  height: clamp(245px, 32vw, 352px);
+  transform: translateZ(0);
+  filter: drop-shadow(0 0 16px rgba(201,168,76,0.22));
+}
+.royal-lamp span,
+.royal-lamp span::before,
+.royal-lamp span::after {
+  position: absolute;
+  display: block;
+  content: '';
+}
+.lamp-halo {
+  left: 50%; top: 17%;
+  width: 118%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,216,110,0.36) 0%, rgba(201,116,20,0.16) 36%, transparent 68%);
+  transform: translateX(-50%) scale(0.92);
+  opacity: 0.62;
+  animation: lampAura 3.7s ease-in-out infinite;
+}
+.lamp-hook {
+  left: 50%; top: 0;
+  width: 4%;
+  height: 19%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7a5a1a, #f4d887 45%, #9e7a2e);
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px rgba(232,201,122,0.22);
+}
+.lamp-hook::before {
+  left: 50%; top: -5%;
+  width: 260%; height: 18%;
+  border: 2px solid rgba(232,201,122,0.8);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  transform: translateX(-50%);
+}
+.lamp-crown {
+  left: 50%; top: 18%;
+  width: 52%; height: 9%;
+  border-radius: 50% 50% 18% 18%;
+  background: linear-gradient(180deg, #ffe7a0, #c9a84c 45%, #765316);
+  transform: translateX(-50%);
+  box-shadow: inset 0 2px 2px rgba(255,255,255,0.38), 0 6px 14px rgba(0,0,0,0.28);
+}
+.lamp-crown::before {
+  left: 50%; top: -42%;
+  width: 42%; height: 62%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe8a8, #b98524);
+  transform: translateX(-50%);
+}
+.lamp-cage {
+  left: 50%; top: 24%;
+  width: 68%; height: 26%;
+  border: 2px solid rgba(232,201,122,0.9);
+  border-radius: 46% 46% 38% 38% / 30% 30% 56% 56%;
+  background:
+    linear-gradient(90deg, transparent 18%, rgba(255,230,150,0.75) 19%, transparent 21%, transparent 39%, rgba(255,230,150,0.75) 40%, transparent 42%, transparent 58%, rgba(255,230,150,0.75) 59%, transparent 61%, transparent 79%, rgba(255,230,150,0.75) 80%, transparent 82%),
+    radial-gradient(ellipse at 50% 48%, rgba(255,186,42,0.42), rgba(255,150,20,0.13) 45%, rgba(255,230,160,0.04) 72%);
+  transform: translateX(-50%);
+  overflow: hidden;
+  box-shadow: inset 0 0 18px rgba(255,180,40,0.34), 0 0 22px rgba(255,170,45,0.16);
+  animation: lampGlassWarmth 3.2s ease-in-out infinite;
+}
+.lamp-cage::before {
+  left: -10%; right: -10%; top: 7%;
+  height: 14%;
+  border-radius: 50%;
+  border-top: 2px solid rgba(255,238,170,0.78);
+}
+.lamp-cage::after {
+  left: 50%; bottom: -8%;
+  width: 92%; height: 16%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe39a, #a8741c);
+  transform: translateX(-50%);
+}
+.lamp-flame {
+  left: 50%; top: 27%;
+  width: 22%;
+  height: 19%;
+  z-index: 2;
+  border-radius: 52% 52% 48% 48% / 68% 68% 36% 36%;
+  background: radial-gradient(circle at 50% 64%, #fffbe2 0 18%, #ffe77e 28%, #ff9b18 58%, rgba(255,84,0,0.1) 82%, transparent 100%);
+  transform: translateX(-50%) rotate(-3deg) scale(0.98);
+  transform-origin: 50% 82%;
+  filter: drop-shadow(0 0 12px rgba(255,190,50,0.78));
+  animation: flameFlicker 1.55s ease-in-out infinite;
+}
+.lamp-flame::after {
+  left: 50%; bottom: 16%;
+  width: 38%; height: 52%;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 64%, #fff, #fff6af 58%, transparent 70%);
+  transform: translateX(-50%);
+  opacity: 0.82;
+}
+.lamp-pole {
+  left: 50%; top: 49%;
+  width: 12%;
+  height: 39%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7a5a1a, #e8c97a 38%, #c9a84c 62%, #614410);
+  transform: translateX(-50%);
+  box-shadow: inset 2px 0 rgba(255,238,180,0.28);
+}
+.lamp-knob {
+  left: 50%;
+  width: 31%;
+  height: 5%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe39a, #c9a84c 55%, #775417);
+  transform: translateX(-50%);
+  box-shadow: 0 3px 7px rgba(0,0,0,0.26);
+}
+.lamp-knob-top { top: 56%; }
+.lamp-knob-mid { top: 67%; width: 25%; height: 4%; }
+.lamp-knob-low { top: 78%; width: 29%; height: 4.5%; }
+.lamp-base {
+  left: 50%; bottom: 0;
+  width: 74%; height: 11%;
+  border-radius: 18% 18% 8% 8%;
+  background: linear-gradient(180deg, #ffe39a, #c9a84c 45%, #7a5516);
+  transform: translateX(-50%);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,0.34), 0 8px 18px rgba(0,0,0,0.3);
+}
+.lamp-base::before {
+  left: 50%; top: -38%;
+  width: 118%; height: 38%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f4d887, #9e7a2e);
+  transform: translateX(-50%);
+}
+.lamp-base::after {
+  left: 50%; bottom: -12%;
+  width: 94%; height: 28%;
+  border-radius: 50%;
+  background: rgba(95,63,15,0.72);
+  transform: translateX(-50%);
+}
+@keyframes lampAura {
+  0%,100% { opacity: 0.48; transform: translateX(-50%) scale(0.9); }
+  50%     { opacity: 0.92; transform: translateX(-50%) scale(1.04); }
+}
+@keyframes lampGlassWarmth {
+  0%,100% { box-shadow: inset 0 0 15px rgba(255,180,40,0.28), 0 0 14px rgba(255,170,45,0.12); }
+  50%     { box-shadow: inset 0 0 28px rgba(255,200,70,0.48), 0 0 30px rgba(255,170,45,0.26); }
+}
+@keyframes flameFlicker {
+  0%,100% { transform: translateX(-50%) rotate(-3deg) scale(0.98, 1); opacity: 0.9; }
+  28%     { transform: translateX(-50%) rotate(3deg) scale(1.08, 0.92); opacity: 1; }
+  58%     { transform: translateX(-50%) rotate(-1deg) scale(0.92, 1.08); opacity: 0.86; }
+  78%     { transform: translateX(-50%) rotate(2deg) scale(1.03, 0.96); opacity: 0.98; }
+}
+
+/* ── COUNTER CARDS ── */
+.countdown-grid {
+  display: flex; justify-content: center; align-items: center;
+  gap: clamp(0.35rem, 1.8vw, 1.4rem); flex-wrap: nowrap;
+  margin-top: 2.5rem; position: relative; z-index: 3;
+  padding: 0 clamp(74px, 11.5vw, 144px);
+}
+.cd-unit {
+  text-align: center;
+  background: linear-gradient(160deg, rgba(28,43,60,0.96) 0%, rgba(10,20,34,0.98) 100%);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 7px;
+  padding: clamp(0.55rem,1.5vw,1.15rem) clamp(0.55rem,1.8vw,1.3rem);
+  min-width: clamp(54px, 11vw, 108px);
+  box-shadow: 0 0 22px rgba(201,168,76,0.07),
+              0 8px 34px rgba(0,0,0,0.55),
+              inset 0 1px 0 rgba(201,168,76,0.16);
+  position: relative; overflow: hidden;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+.cd-unit::before {
+  content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.7), transparent);
+}
+.cd-unit::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.065) 0%, transparent 68%);
+  will-change: opacity;
+  animation: cardPulse 2.8s ease-in-out infinite;
+}
+@keyframes cardPulse { 0%,100% { opacity:0.4; } 50% { opacity:1; } }
+
+.cd-number {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.6rem, 5vw, 4rem);
+  color: var(--gold-light);
+  line-height: 1; letter-spacing: 0.04em;
+  will-change: filter;
+  animation: numGlow 2.4s ease-in-out infinite alternate;
+}
+@keyframes numGlow {
+  from { text-shadow: 0 0 8px rgba(201,168,76,0.6),  0 0 22px rgba(201,168,76,0.25); }
+  to   { text-shadow: 0 0 20px rgba(201,168,76,1),    0 0 45px rgba(201,168,76,0.5),
+                      0 0 75px rgba(255,205,80,0.2); }
+}
+.cd-label {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.42rem, 1.05vw, 0.6rem);
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--blush); margin-top: 0.4rem; opacity: 0.86;
+}
+.cd-colon {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.4rem, 4vw, 3.2rem);
+  color: var(--gold); opacity: 0.5; align-self: center;
+  padding-bottom: 0.5rem; flex-shrink: 0;
+  text-shadow: 0 0 10px rgba(201,168,76,0.45);
+  will-change: opacity;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100% { opacity:0.52; } 50% { opacity:0.08; } }
+
+/* ── MOBILE LAMP LAYOUT ── */
+@media (max-width: 600px) {
+  #countdown { padding: 5.9rem 0 6.2rem; }
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(100% - 1rem, 360px);
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+    gap: 0.35rem;
+  }
+  .cd-colon { display: none; }
+  .cd-unit { min-width: 0; padding: 0.58rem 0.32rem; border-radius: 5px; }
+  .cd-label { letter-spacing: 0.12em; }
+  .lamp-wrap {
+    width: 100% !important; height: clamp(70px, 22vw, 92px);
+    left: 0 !important; right: 0 !important;
+    align-items: center; justify-content: center;
+    bottom: auto;
+  }
+  .lamp-wrap.lamp-left  { top: 0; }
+  .lamp-wrap.lamp-right { top: auto; bottom: 0; }
+  .lamp-wrap::before { width: min(72vw, 260px); height: 100%; left: 50%; transform: translateX(-50%); top: 0; bottom: auto; }
+  .lamp-floor-glow { display: none; }
+  .royal-lamp { width: clamp(32px, 11vw, 48px); height: clamp(72px, 22vw, 90px); }
+  #music-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: max(0.8rem, env(safe-area-inset-bottom));
+    font-size: 1.08rem;
+  }
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--midnight);
+  border-top: 1px solid rgba(201,168,76,0.14);
+  text-align: center; padding: clamp(2rem,4vw,3rem) clamp(1rem,3vw,2rem);
+}
+.footer-cross {
+  font-size: 2rem; color: var(--gold); margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(201,168,76,0.5);
+}
+.footer-names {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1rem,3.5vw,1.4rem);
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.footer-date {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.52rem,1.3vw,0.65rem);
+  letter-spacing: 0.28em;
+  color: var(--ivory-dim); text-transform: uppercase; margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.social-links { display: flex; justify-content: center; gap: clamp(0.8rem,2vw,1.5rem); flex-wrap: wrap; }
+.social-links a {
+  font-family: 'Cinzel', serif; font-size: clamp(0.52rem,1.2vw,0.6rem); letter-spacing: 0.2em;
+  color: var(--gold); text-decoration: none; opacity: 0.7;
+  transition: opacity 0.25s ease; text-transform: uppercase;
+}
+.social-links a:hover { opacity: 1; }
+.footer-copy {
+  font-family: 'EB Garamond', serif; font-size: 0.8rem; color: var(--ivory-dim);
+  opacity: 0.38; margin-top: 1.5rem;
+}
+
+/* ── GLOBAL MOBILE POLISH ── */
+@media (max-width: 768px) {
+  .section-inner { padding: clamp(2.5rem,6vw,3.5rem) clamp(1rem,4vw,1.4rem); }
+  .section-title { font-size: clamp(1.3rem, 5.5vw, 2rem); }
+  .family-grid { grid-template-columns: 1fr; gap: 1rem; max-width: 100%; }
+  .events-grid { grid-template-columns: 1fr; }
+  .couple-layout { gap: 2rem; grid-template-columns: 1fr; }
+  .details-grid { grid-template-columns: 1fr; }
+  .romantic-quote { grid-column: 1; font-size: 1.05rem; padding: 1.4rem; }
+  .btn-whatsapp { font-size: 0.7rem; padding: 0.9rem 1.5rem; }
+  .social-links { gap: 0.8rem; }
+  .event-card { padding: 1.7rem 1.3rem; }
+  .detail-card { padding: 1.6rem 1.3rem; }
+  .event-detail,
+  .detail-text { font-size: 1.04rem; }
+  .event-time { font-size: 0.78rem; line-height: 1.65; }
+  .family-name { font-size: 1.14rem; }
+  .blessing-verse { font-size: clamp(1rem,3.5vw,1.4rem); }
+  .family-card:hover,
+  .event-card:hover,
+  .detail-card:hover,
+  .btn-whatsapp:hover,
+  #music-btn:hover,
+  #language-toggle:hover {
+    transform: none;
+  }
+  .cosmic-profile,
+  .cosmic-aura,
+  .cosmic-glitter,
+  .profile-image {
+    animation-duration: 14s;
+  }
+}
+@media (max-width: 420px) {
+  .hero-names  { font-size: clamp(1.7rem,8vw,3rem); }
+  .hero-amp    { font-size: clamp(2rem,9vw,3.5rem); }
+  nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    font-size: 0.5rem;
+    gap: 0.35rem;
+    padding: 0.55rem 0.45rem 0.62rem;
+    letter-spacing: 0.08em;
+  }
+  nav a {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  html[lang="ta"] nav {
+    font-size: 0.54rem;
+  }
+  #proposal-wrap { width: clamp(190px,72vw,310px); }
+  .couple-big-names { font-size: clamp(1.5rem,6vw,2.8rem); }
+  .bio-name    { font-size: 1.4rem; }
+  .section-inner { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .details-grid,
+  .events-grid { gap: 1rem; }
+  .event-card,
+  .detail-card,
+  .family-card { padding-left: 1.05rem; padding-right: 1.05rem; }
+  .detail-label,
+  .event-name,
+  .family-role { letter-spacing: 0.16em; }
+  .hashtag-big { font-size: 1.18rem; overflow-wrap: anywhere; }
+
+  /* Reduce heavy shadows on low-end mobiles */
+  .hero-names  { text-shadow: 0 0 25px rgba(201,168,76,0.5); }
+  .cd-number   { animation-duration: 3.5s; }
+}
+
+/* ── REDUCED MOTION PREFERENCE ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+  .petal { display: none; }
+}
+
+/* ── UTILITIES ── */
+.text-gold { color: var(--gold); }
+.text-blush { color: var(--blush); }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+
+/* ── PARALLAX HERO TEXT ── */
+.parallax-text { will-change: transform; }
+
+/* ── STAINED GLASS COLORS ── */
+.sg-red    { fill: rgba(122,30,46,0.7); }
+.sg-blue   { fill: rgba(13,65,120,0.8); }
+.sg-gold   { fill: rgba(201,168,76,0.75); }
+.sg-green  { fill: rgba(20,90,50,0.7); }
+.sg-purple { fill: rgba(70,20,100,0.7); }
+.sg-white  { fill: rgba(253,248,240,0.5); }
+.sg-amber  { fill: rgba(210,130,20,0.75); }
+
+</style>
+</head>
+<body class="invite-locked">
+
+<div class="envelope-intro" id="envelope-intro" aria-label="Tap the wedding seal to open the invitation">
+  <div class="intro-particles" aria-hidden="true"></div>
+  <div class="envelope-scene">
+    <article class="invitation-peek" aria-hidden="true">
+      <div class="peek-label">Wedding Invitation</div>
+      <div class="peek-salutation">With prayerful hearts, we invite you to celebrate</div>
+      <div class="peek-names">
+        Angel Jasmine
+        <span class="peek-amp">&amp;</span>
+        Jebas Godwin
+      </div>
+      <div class="peek-rule"></div>
+      <div class="peek-date">25 June 2026<br>CSI Grace Church, Madhavaram</div>
+      <div class="peek-rule"></div>
+      <div class="peek-verse">"This matter is from the Lord."</div>
+    </article>
+    <div class="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-front"></div>
+      <div class="envelope-left"></div>
+      <div class="envelope-right"></div>
+      <button class="seal-button" id="seal-button" type="button" aria-label="Open wedding invitation">
+        <span class="seal-half seal-left"></span>
+        <span class="seal-half seal-right"></span>
+        <span class="seal-monogram">J&amp;A</span>
+      </button>
+    </div>
+  </div>
+  <div class="intro-title">A blessed celebration awaits</div>
+</div>
+
+<!-- SCROLL PROGRESS -->
+<div id="progress-bar"></div>
+
+<!-- ROSE PETALS -->
+<div class="petal-container" id="petals"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#blessing">Blessing</a>
+  <a href="#events">Events</a>
+  <a href="#couple">The Couple</a>
+  <a href="#rsvp">RSVP</a>
+  <a href="#details">Details</a>
+  <a href="#countdown">Countdown</a>
+</nav>
+
+<!-- LANGUAGE TOGGLE -->
+<button id="language-toggle" type="button" data-lang="en" aria-label="Switch language to Tamil" title="ENG/தமிழ்">
+  <span class="language-option">ENG</span>
+  <span class="language-option">தமிழ்</span>
+</button>
+
+<!-- MUSIC TOGGLE -->
+<button id="music-btn" type="button" title="Play background music" aria-label="Play background music" aria-pressed="false">&#9834;</button>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="hero">
+
+  <!-- Stars -->
+  <svg class="stars-layer" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="white" stop-opacity="1"/>
+        <stop offset="100%" stop-color="white" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- Stars scattered -->
+    <g id="star-field">
+      <circle cx="50" cy="40" r="1.2" fill="white" opacity="0.9" class="twinkle"/>
+      <circle cx="120" cy="20" r="0.8" fill="white" opacity="0.7"/>
+      <circle cx="200" cy="60" r="1.5" fill="white" opacity="0.8"/>
+      <circle cx="280" cy="15" r="0.9" fill="white" opacity="0.6"/>
+      <circle cx="350" cy="45" r="1.1" fill="white" opacity="0.9"/>
+      <circle cx="430" cy="30" r="0.7" fill="white" opacity="0.7"/>
+      <circle cx="490" cy="10" r="1.3" fill="white" opacity="0.8"/>
+      <circle cx="560" cy="55" r="0.8" fill="white" opacity="0.6"/>
+      <circle cx="640" cy="25" r="1.4" fill="white" opacity="0.9"/>
+      <circle cx="700" cy="15" r="0.9" fill="white" opacity="0.7"/>
+      <circle cx="780" cy="50" r="1.2" fill="white" opacity="0.8"/>
+      <circle cx="850" cy="20" r="0.7" fill="white" opacity="0.6"/>
+      <circle cx="920" cy="40" r="1.0" fill="white" opacity="0.9"/>
+      <circle cx="990" cy="12" r="1.3" fill="white" opacity="0.7"/>
+      <circle cx="1060" cy="35" r="0.8" fill="white" opacity="0.8"/>
+      <circle cx="1130" cy="55" r="1.1" fill="white" opacity="0.6"/>
+      <circle cx="80" cy="90" r="0.9" fill="white" opacity="0.7"/>
+      <circle cx="170" cy="110" r="1.2" fill="white" opacity="0.8"/>
+      <circle cx="320" cy="95" r="0.7" fill="white" opacity="0.6"/>
+      <circle cx="465" cy="80" r="1.0" fill="white" opacity="0.9"/>
+      <circle cx="615" cy="100" r="0.8" fill="white" opacity="0.7"/>
+      <circle cx="755" cy="85" r="1.3" fill="white" opacity="0.8"/>
+      <circle cx="895" cy="105" r="0.9" fill="white" opacity="0.6"/>
+      <circle cx="1045" cy="75" r="1.1" fill="white" opacity="0.9"/>
+      <circle cx="1170" cy="95" r="0.7" fill="white" opacity="0.7"/>
+      <!-- Bright stars with glow -->
+      <circle cx="150" cy="70" r="2.5" fill="white" opacity="0.95"/>
+      <circle cx="600" cy="35" r="2" fill="white" opacity="0.9"/>
+      <circle cx="950" cy="60" r="2.5" fill="white" opacity="0.95"/>
+      <circle cx="1100" cy="20" r="2" fill="white" opacity="0.85"/>
+    </g>
+  </svg>
+
+  <!-- Cosmic Profile Background -->
+  <div class="cosmic-silhouette-stage parallax-cosmic" aria-hidden="true">
+    <div class="cosmic-profile profile-groom">
+      <span class="cosmic-fill"></span>
+      <span class="cosmic-glitter"></span>
+    </div>
+    <div class="cosmic-profile profile-bride">
+      <span class="cosmic-fill"></span>
+      <span class="cosmic-glitter"></span>
+    </div>
+  </div>
+
+  <!-- Gothic Cathedral SVG -->
+  <svg id="hero-cathedral" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#020609"/>
+        <stop offset="40%" stop-color="#060E18"/>
+        <stop offset="75%" stop-color="#1a1000"/>
+        <stop offset="100%" stop-color="#2e1c00"/>
+      </linearGradient>
+      <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1a2535"/>
+        <stop offset="100%" stop-color="#0d1520"/>
+      </linearGradient>
+      <linearGradient id="goldGlowGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#9E7A2E" stop-opacity="0.6"/>
+      </linearGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="goldGlow">
+        <feGaussianBlur stdDeviation="5" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E8A020" stop-opacity="0.6"/>
+        <stop offset="60%" stop-color="#C9A84C" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="candleGlow1" cx="50%" cy="20%" r="80%">
+        <stop offset="0%" stop-color="#FFD080" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Ground -->
+    <rect x="0" y="580" width="1000" height="40" fill="#060E18"/>
+    <rect x="0" y="575" width="1000" height="10" fill="#0a1520"/>
+
+    <!-- Main cathedral body -->
+    <rect x="150" y="300" width="700" height="280" fill="url(#stoneGrad)"/>
+    <!-- Stone texture lines -->
+    <line x1="150" y1="340" x2="850" y2="340" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="150" y1="380" x2="850" y2="380" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="150" y1="420" x2="850" y2="420" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="150" y1="460" x2="850" y2="460" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="150" y1="500" x2="850" y2="500" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="150" y1="540" x2="850" y2="540" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+
+    <!-- LEFT SPIRE -->
+    <!-- Spire shaft -->
+    <polygon points="210,20 240,200 180,200" fill="url(#stoneGrad)"/>
+    <polygon points="210,20 240,200 180,200" fill="none" stroke="#2a3d52" stroke-width="1"/>
+    <!-- Spire banding -->
+    <line x1="185" y1="100" x2="235" y2="100" stroke="#2a3d52" stroke-width="1" opacity="0.5"/>
+    <line x1="190" y1="140" x2="230" y2="140" stroke="#2a3d52" stroke-width="1" opacity="0.5"/>
+    <line x1="182" y1="160" x2="238" y2="160" stroke="#2a3d52" stroke-width="1" opacity="0.5"/>
+    <!-- Left tower base -->
+    <rect x="160" y="200" width="100" height="200" fill="url(#stoneGrad)"/>
+    <line x1="160" y1="240" x2="260" y2="240" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="160" y1="280" x2="260" y2="280" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="160" y1="320" x2="260" y2="320" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <!-- Cross atop left spire -->
+    <g filter="url(#goldGlow)">
+      <rect x="207" y="5" width="6" height="28" fill="url(#goldGlowGrad)"/>
+      <rect x="198" y="12" width="24" height="5" fill="url(#goldGlowGrad)"/>
+    </g>
+    <!-- Left tower pointed arch windows -->
+    <g fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.6">
+      <path d="M180,220 Q210,195 240,220 L240,270 L180,270 Z"/>
+      <path d="M180,300 Q210,275 240,300 L240,350 L180,350 Z"/>
+    </g>
+    <!-- Left window stained glass fills -->
+    <path d="M183,222 Q210,200 237,222 L237,268 L183,268 Z" fill="rgba(13,65,120,0.4)"/>
+    <path d="M183,302 Q210,280 237,302 L237,348 L183,348 Z" fill="rgba(122,30,46,0.4)"/>
+    <line x1="210" y1="200" x2="210" y2="270" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+    <line x1="210" y1="280" x2="210" y2="350" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+
+    <!-- RIGHT SPIRE -->
+    <polygon points="790,20 820,200 760,200" fill="url(#stoneGrad)"/>
+    <polygon points="790,20 820,200 760,200" fill="none" stroke="#2a3d52" stroke-width="1"/>
+    <line x1="765" y1="100" x2="815" y2="100" stroke="#2a3d52" stroke-width="1" opacity="0.5"/>
+    <line x1="770" y1="140" x2="810" y2="140" stroke="#2a3d52" stroke-width="1" opacity="0.5"/>
+    <line x1="762" y1="160" x2="818" y2="160" stroke="#2a3d52" stroke-width="1" opacity="0.5"/>
+    <rect x="740" y="200" width="100" height="200" fill="url(#stoneGrad)"/>
+    <line x1="740" y1="240" x2="840" y2="240" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="740" y1="280" x2="840" y2="280" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <line x1="740" y1="320" x2="840" y2="320" stroke="#1e2f42" stroke-width="1" opacity="0.5"/>
+    <g filter="url(#goldGlow)">
+      <rect x="787" y="5" width="6" height="28" fill="url(#goldGlowGrad)"/>
+      <rect x="778" y="12" width="24" height="5" fill="url(#goldGlowGrad)"/>
+    </g>
+    <g fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.6">
+      <path d="M760,220 Q790,195 820,220 L820,270 L760,270 Z"/>
+      <path d="M760,300 Q790,275 820,300 L820,350 L760,350 Z"/>
+    </g>
+    <path d="M763,222 Q790,200 817,222 L817,268 L763,268 Z" fill="rgba(13,65,120,0.4)"/>
+    <path d="M763,302 Q790,280 817,302 L817,348 L763,348 Z" fill="rgba(122,30,46,0.4)"/>
+    <line x1="790" y1="200" x2="790" y2="270" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+    <line x1="790" y1="280" x2="790" y2="350" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+
+    <!-- Central nave — elevated facade -->
+    <polygon points="400,150 500,50 600,150" fill="url(#stoneGrad)"/>
+    <polygon points="400,150 500,50 600,150" fill="none" stroke="#2a3d52" stroke-width="1.5"/>
+    <!-- Central cross -->
+    <g filter="url(#goldGlow)">
+      <rect x="497" y="35" width="7" height="32" fill="url(#goldGlowGrad)"/>
+      <rect x="486" y="44" width="30" height="7" fill="url(#goldGlowGrad)"/>
+    </g>
+
+    <!-- ROSE WINDOW — central -->
+    <g filter="url(#glow)">
+      <!-- Outer ring glow -->
+      <circle cx="500" cy="200" r="68" fill="url(#windowGlow)" opacity="0.6"/>
+      <!-- Outer circle frame -->
+      <circle cx="500" cy="200" r="62" fill="rgba(10,18,30,0.8)" stroke="#C9A84C" stroke-width="2.5"/>
+      <!-- Middle ring -->
+      <circle cx="500" cy="200" r="45" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
+      <!-- Inner ring -->
+      <circle cx="500" cy="200" r="28" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.6"/>
+      <!-- Center circle -->
+      <circle cx="500" cy="200" r="12" fill="#E8A020" opacity="0.5"/>
+      <circle cx="500" cy="200" r="8" fill="#FFD080" opacity="0.6"/>
+      <!-- Tracery spokes (12) -->
+      <g stroke="#C9A84C" stroke-width="1.2" opacity="0.7">
+        <line x1="500" y1="138" x2="500" y2="262"/>
+        <line x1="438" y1="200" x2="562" y2="200"/>
+        <line x1="456" y1="144" x2="544" y2="256"/>
+        <line x1="456" y1="256" x2="544" y2="144"/>
+        <line x1="438" y1="162" x2="562" y2="238"/>
+        <line x1="438" y1="238" x2="562" y2="162"/>
+      </g>
+      <!-- Petal fills between spokes -->
+      <path d="M500,138 Q530,155 545,200 Q530,245 500,262 Q470,245 455,200 Q470,155 500,138 Z" fill="rgba(122,30,46,0.25)"/>
+      <!-- Colored tracery fills -->
+      <path d="M500,152 L521,162 L529,184 L521,206 L500,215 L479,206 L471,184 L479,162 Z" fill="rgba(201,168,76,0.2)"/>
+    </g>
+
+    <!-- Large side stained glass windows -->
+    <!-- Left set of 3 lancets -->
+    <g>
+      <path d="M295,310 Q315,275 335,310 L335,440 L295,440 Z" fill="rgba(122,30,46,0.5)" stroke="#C9A84C" stroke-width="1.5"/>
+      <path d="M340,310 Q360,275 380,310 L380,440 L340,440 Z" fill="rgba(13,65,120,0.5)" stroke="#C9A84C" stroke-width="1.5"/>
+      <path d="M385,310 Q405,275 425,310 L425,440 L385,440 Z" fill="rgba(201,168,76,0.4)" stroke="#C9A84C" stroke-width="1.5"/>
+      <!-- Mullions -->
+      <line x1="315" y1="280" x2="315" y2="440" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
+      <line x1="360" y1="280" x2="360" y2="440" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
+      <line x1="405" y1="280" x2="405" y2="440" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
+      <!-- Horizontal bars -->
+      <line x1="295" y1="370" x2="425" y2="370" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+    </g>
+    <!-- Right set of 3 lancets -->
+    <g>
+      <path d="M575,310 Q595,275 615,310 L615,440 L575,440 Z" fill="rgba(201,168,76,0.4)" stroke="#C9A84C" stroke-width="1.5"/>
+      <path d="M620,310 Q640,275 660,310 L660,440 L620,440 Z" fill="rgba(13,65,120,0.5)" stroke="#C9A84C" stroke-width="1.5"/>
+      <path d="M665,310 Q685,275 705,310 L705,440 L665,440 Z" fill="rgba(122,30,46,0.5)" stroke="#C9A84C" stroke-width="1.5"/>
+      <line x1="595" y1="280" x2="595" y2="440" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
+      <line x1="640" y1="280" x2="640" y2="440" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
+      <line x1="685" y1="280" x2="685" y2="440" stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
+      <line x1="575" y1="370" x2="705" y2="370" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+    </g>
+
+    <!-- Central grand entrance arch -->
+    <path d="M400,580 Q500,460 600,580" fill="rgba(10,18,30,0.95)" stroke="#C9A84C" stroke-width="2"/>
+    <!-- Arch detail layers -->
+    <path d="M415,580 Q500,478 585,580" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.5"/>
+    <path d="M430,580 Q500,494 570,580" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.4"/>
+    <!-- Entrance doors -->
+    <rect x="445" y="490" width="45" height="90" rx="1" fill="#0a0e14" stroke="#9E7A2E" stroke-width="1.5"/>
+    <rect x="510" y="490" width="45" height="90" rx="1" fill="#0a0e14" stroke="#9E7A2E" stroke-width="1.5"/>
+    <!-- Door panels -->
+    <rect x="448" y="495" width="38" height="40" fill="none" stroke="#9E7A2E" stroke-width="0.8" opacity="0.5"/>
+    <rect x="448" y="540" width="38" height="35" fill="none" stroke="#9E7A2E" stroke-width="0.8" opacity="0.5"/>
+    <rect x="513" y="495" width="38" height="40" fill="none" stroke="#9E7A2E" stroke-width="0.8" opacity="0.5"/>
+    <rect x="513" y="540" width="38" height="35" fill="none" stroke="#9E7A2E" stroke-width="0.8" opacity="0.5"/>
+    <!-- Door handles -->
+    <circle cx="490" cy="538" r="2.5" fill="#C9A84C"/>
+    <circle cx="510" cy="538" r="2.5" fill="#C9A84C"/>
+    <!-- Warm light spilling from doors -->
+    <ellipse cx="500" cy="575" rx="60" ry="15" fill="rgba(201,168,76,0.08)"/>
+
+    <!-- Flying buttresses (left) -->
+    <path d="M160,400 Q220,350 260,380" fill="none" stroke="#1a2535" stroke-width="8"/>
+    <path d="M160,450 Q220,400 260,430" fill="none" stroke="#1a2535" stroke-width="8"/>
+    <!-- Flying buttresses (right) -->
+    <path d="M840,400 Q780,350 740,380" fill="none" stroke="#1a2535" stroke-width="8"/>
+    <path d="M840,450 Q780,400 740,430" fill="none" stroke="#1a2535" stroke-width="8"/>
+
+    <!-- CANDLES flanking entrance -->
+    <!-- Left candle group -->
+    <g filter="url(#glow)">
+      <rect x="300" y="520" width="8" height="55" fill="#e8dcc0"/>
+      <ellipse cx="304" cy="520" rx="4.5" ry="3" fill="rgba(255,220,100,0.8)"/>
+      <!-- Flame -->
+      <path d="M304,520 Q308,508 304,500 Q300,508 304,520 Z" fill="#FFD080" opacity="0.9"/>
+      <path d="M304,518 Q307,510 304,503 Q301,510 304,518 Z" fill="white" opacity="0.7"/>
+      <circle cx="304" cy="518" r="8" fill="rgba(255,200,80,0.15)"/>
+    </g>
+    <g filter="url(#glow)">
+      <rect x="314" y="530" width="6" height="45" fill="#e8dcc0"/>
+      <ellipse cx="317" cy="530" rx="3.5" ry="2.5" fill="rgba(255,220,100,0.8)"/>
+      <path d="M317,530 Q321,519 317,511 Q313,519 317,530 Z" fill="#FFD080" opacity="0.9"/>
+      <circle cx="317" cy="528" r="6" fill="rgba(255,200,80,0.12)"/>
+    </g>
+    <!-- Right candle group -->
+    <g filter="url(#glow)">
+      <rect x="692" y="520" width="8" height="55" fill="#e8dcc0"/>
+      <ellipse cx="696" cy="520" rx="4.5" ry="3" fill="rgba(255,220,100,0.8)"/>
+      <path d="M696,520 Q700,508 696,500 Q692,508 696,520 Z" fill="#FFD080" opacity="0.9"/>
+      <path d="M696,518 Q699,510 696,503 Q693,510 696,518 Z" fill="white" opacity="0.7"/>
+      <circle cx="696" cy="518" r="8" fill="rgba(255,200,80,0.15)"/>
+    </g>
+    <g filter="url(#glow)">
+      <rect x="680" y="530" width="6" height="45" fill="#e8dcc0"/>
+      <ellipse cx="683" cy="530" rx="3.5" ry="2.5" fill="rgba(255,220,100,0.8)"/>
+      <path d="M683,530 Q687,519 683,511 Q679,519 683,530 Z" fill="#FFD080" opacity="0.9"/>
+      <circle cx="683" cy="528" r="6" fill="rgba(255,200,80,0.12)"/>
+    </g>
+
+    <!-- Cathedral border outline highlight -->
+    <rect x="150" y="300" width="700" height="280" fill="none" stroke="#1e2f42" stroke-width="1.5"/>
+
+    <!-- Corner pinnacles -->
+    <polygon points="150,300 163,260 176,300" fill="url(#stoneGrad)" stroke="#2a3d52" stroke-width="1"/>
+    <polygon points="824,300 837,260 850,300" fill="url(#stoneGrad)" stroke="#2a3d52" stroke-width="1"/>
+    <rect x="156" y="260" width="2" height="4" fill="#C9A84C" opacity="0.5"/>
+    <rect x="841" y="260" width="2" height="4" fill="#C9A84C" opacity="0.5"/>
+  </svg>
+
+  <!-- Proposal Silhouette -->
+  <div id="proposal-wrap">
+    <svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE580" stop-opacity="1"/>
+          <stop offset="40%" stop-color="#C9A84C" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="ringSpark">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Ground line -->
+      <line x1="80" y1="310" x2="440" y2="310" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+
+      <!-- GROOM (kneeling, left side) -->
+      <!-- Body silhouette -->
+      <g fill="#050C16">
+        <!-- Head -->
+        <ellipse cx="180" cy="90" rx="20" ry="22"/>
+        <!-- Neck -->
+        <rect x="175" y="108" width="10" height="12"/>
+        <!-- Torso / suit jacket -->
+        <path d="M155,120 Q160,112 180,118 Q200,112 205,120 L208,200 L152,200 Z"/>
+        <!-- Lapels -->
+        <path d="M180,118 L172,140 L162,130 Z" fill="#080F1A"/>
+        <path d="M180,118 L188,140 L198,130 Z" fill="#080F1A"/>
+        <!-- Left arm extended forward with ring box -->
+        <path d="M155,140 Q135,155 125,185 Q128,192 138,190 Q148,175 158,158 Z"/>
+        <!-- Right arm bent, supporting -->
+        <path d="M205,135 Q218,145 220,165 L210,170 Q206,155 200,145 Z"/>
+        <!-- Kneeling legs -->
+        <!-- Right knee down -->
+        <path d="M175,200 Q170,240 165,280 Q170,285 180,283 Q185,255 185,220 Z"/>
+        <!-- Left leg up/bent -->
+        <path d="M185,200 Q195,225 200,260 Q210,265 215,258 Q210,225 198,200 Z"/>
+        <!-- Bent knee on ground -->
+        <ellipse cx="167" cy="282" rx="18" ry="10"/>
+        <!-- Right shoe -->
+        <path d="M190,258 Q205,258 215,262 Q218,270 210,272 Q198,270 188,266 Z"/>
+      </g>
+
+      <!-- Ring box (open, glowing) -->
+      <g>
+        <!-- Box base -->
+        <rect x="105" y="185" width="35" height="20" rx="2" fill="#0D1B2A" stroke="#C9A84C" stroke-width="1"/>
+        <!-- Box lid open -->
+        <path d="M105,185 Q112,165 130,165 Q148,165 140,185" fill="#0D1B2A" stroke="#C9A84C" stroke-width="1"/>
+        <!-- Ring glow inside -->
+        <ellipse cx="122" cy="175" rx="18" ry="12" fill="url(#ringGlow)" opacity="0.9" filter="url(#ringSpark)"/>
+        <!-- Ring gem sparkle -->
+        <polygon points="122,168 125,174 131,174 126,178 128,184 122,180 116,184 118,178 113,174 119,174" fill="#FFE580" opacity="0.9" filter="url(#ringSpark)"/>
+        <circle cx="122" cy="173" r="5" fill="white" opacity="0.95" filter="url(#ringSpark)"/>
+        <!-- Sparkle rays -->
+        <g stroke="#FFE580" stroke-width="1.5" opacity="0.8" filter="url(#ringSpark)">
+          <line x1="122" y1="160" x2="122" y2="156"/>
+          <line x1="133" y1="164" x2="136" y2="161"/>
+          <line x1="137" y1="175" x2="141" y2="175"/>
+          <line x1="133" y1="186" x2="136" y2="189"/>
+          <line x1="122" y1="190" x2="122" y2="194"/>
+          <line x1="111" y1="186" x2="108" y2="189"/>
+          <line x1="107" y1="175" x2="103" y2="175"/>
+          <line x1="111" y1="164" x2="108" y2="161"/>
+        </g>
+      </g>
+
+      <!-- BRIDE (standing, right side, A-line gown) -->
+      <g fill="#060E18">
+        <!-- Head -->
+        <ellipse cx="330" cy="65" rx="19" ry="21"/>
+        <!-- Veil flowing back -->
+        <path d="M315,58 Q290,70 285,110 Q290,115 295,108 Q305,80 320,68 Z" opacity="0.7"/>
+        <path d="M345,58 Q370,62 380,90 Q372,95 368,88 Q358,72 342,66 Z" opacity="0.7"/>
+        <!-- Neck -->
+        <rect x="325" y="82" width="10" height="12"/>
+        <!-- Bodice (fitted) -->
+        <path d="M308,94 Q315,88 330,92 Q345,88 352,94 L354,170 L306,170 Z"/>
+        <!-- Dress neckline/details -->
+        <path d="M308,94 Q315,105 330,108 Q345,105 352,94" fill="none" stroke="#0a1520" stroke-width="1"/>
+        <!-- Left arm with bouquet -->
+        <path d="M308,115 Q290,130 278,155 Q282,163 290,158 Q300,140 312,125 Z"/>
+        <!-- Right arm graceful -->
+        <path d="M352,110 Q368,120 372,142 Q365,148 360,142 Q358,128 350,118 Z"/>
+        <!-- A-Line skirt — dramatic flare -->
+        <path d="M306,170 Q285,220 255,280 Q260,295 275,290 Q305,240 315,195 Q325,215 330,230 Q335,215 345,195 Q355,240 385,290 Q400,295 405,280 Q375,220 354,170 Z"/>
+        <!-- Skirt layering -->
+        <path d="M310,180 Q290,225 268,275" fill="none" stroke="#080F1A" stroke-width="1.5"/>
+        <path d="M350,180 Q370,225 392,275" fill="none" stroke="#080F1A" stroke-width="1.5"/>
+      </g>
+
+      <!-- Bouquet -->
+      <g>
+        <circle cx="274" cy="158" r="14" fill="#3a1520" opacity="0.8"/>
+        <circle cx="280" cy="148" r="10" fill="#3a1520" opacity="0.7"/>
+        <circle cx="265" cy="150" r="9" fill="#3a1520" opacity="0.7"/>
+        <circle cx="275" cy="158" r="7" fill="#E8D5D0" opacity="0.4"/>
+        <circle cx="268" cy="151" r="5" fill="#E8D5D0" opacity="0.3"/>
+        <!-- Stems -->
+        <path d="M270,170 Q272,185 275,198" stroke="#2a3020" stroke-width="2.5" fill="none"/>
+        <path d="M276,170 Q279,185 282,198" stroke="#2a3020" stroke-width="2" fill="none"/>
+      </g>
+
+      <!-- Ground shadows -->
+      <ellipse cx="178" cy="312" rx="55" ry="8" fill="rgba(0,0,0,0.4)"/>
+      <ellipse cx="330" cy="312" rx="60" ry="8" fill="rgba(0,0,0,0.4)"/>
+    </svg>
+  </div>
+
+  <!-- Hero Content -->
+  <div id="hero-content" class="parallax-text">
+    <div class="scripture-banner reveal">
+      "This matter is from the Lord." — Genesis 24:50
+    </div>
+    <div class="hero-names reveal" style="transition-delay:0.2s">
+      Jebas Godwin
+      <span class="hero-amp">&</span>
+      Angel Jasmine
+    </div>
+    <div class="hero-date reveal" style="transition-delay:0.4s">
+      The Twenty-Fifth Day of June ·     </div>
+    <div class="hero-location reveal" style="transition-delay:0.6s">
+      CSI Grace Church, Madhavaram, Chennai
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <svg width="16" height="24" viewBox="0 0 16 24"><rect x="6" y="3" width="4" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="1" width="14" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </div>
+</section>
+
+<!-- Gothic Divider 1 -->
+<div class="gothic-divider">
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="divGold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="transparent"/>
+        <stop offset="20%" stop-color="#C9A84C" stop-opacity="0.6"/>
+        <stop offset="50%" stop-color="#C9A84C" stop-opacity="0.9"/>
+        <stop offset="80%" stop-color="#C9A84C" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </linearGradient>
+    </defs>
+    <!-- Arch row -->
+    <g fill="#0D1B2A" stroke="url(#divGold)" stroke-width="1.2">
+      <path d="M0,80 L0,50 Q30,10 60,50 L60,80 Z"/>
+      <path d="M60,80 L60,50 Q90,10 120,50 L120,80 Z"/>
+      <path d="M120,80 L120,50 Q150,10 180,50 L180,80 Z"/>
+      <path d="M180,80 L180,50 Q210,10 240,50 L240,80 Z"/>
+      <path d="M240,80 L240,50 Q270,10 300,50 L300,80 Z"/>
+      <path d="M300,80 L300,50 Q330,10 360,50 L360,80 Z"/>
+      <path d="M360,80 L360,50 Q390,10 420,50 L420,80 Z"/>
+      <path d="M420,80 L420,50 Q450,10 480,50 L480,80 Z"/>
+      <path d="M480,80 L480,50 Q510,10 540,50 L540,80 Z"/>
+      <path d="M540,80 L540,50 Q570,10 600,50 L600,80 Z"/>
+      <path d="M600,80 L600,50 Q630,10 660,50 L660,80 Z"/>
+      <path d="M660,80 L660,50 Q690,10 720,50 L720,80 Z"/>
+      <path d="M720,80 L720,50 Q750,10 780,50 L780,80 Z"/>
+      <path d="M780,80 L780,50 Q810,10 840,50 L840,80 Z"/>
+      <path d="M840,80 L840,50 Q870,10 900,50 L900,80 Z"/>
+      <path d="M900,80 L900,50 Q930,10 960,50 L960,80 Z"/>
+      <path d="M960,80 L960,50 Q990,10 1020,50 L1020,80 Z"/>
+      <path d="M1020,80 L1020,50 Q1050,10 1080,50 L1080,80 Z"/>
+      <path d="M1080,80 L1080,50 Q1110,10 1140,50 L1140,80 Z"/>
+      <path d="M1140,80 L1140,50 Q1170,10 1200,50 L1200,80 Z"/>
+    </g>
+    <!-- Gold line on top -->
+    <line x1="0" y1="2" x2="1200" y2="2" stroke="url(#divGold)" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- ══════════════ BLESSING ══════════════ -->
+<section id="blessing">
+  <div class="section-inner">
+    <span class="section-label reveal">With Grateful Hearts</span>
+    <div class="reveal" style="transition-delay:0.1s">
+      <div class="blessing-verse">
+        "This matter is from the Lord."
+      </div>
+      <div class="verse-ref">Adi (Genesis) 24 : 50</div>
+    </div>
+
+    <div class="ornament reveal" style="transition-delay:0.2s">
+      <div class="ornament-line"></div>
+      <span class="ornament-cross">✦</span>
+      <div class="ornament-line"></div>
+    </div>
+
+    <!-- GROOM'S FAMILY -->
+    <div class="reveal" style="transition-delay:0.25s">
+      <div class="family-section-title">🤵 Groom's Family</div>
+    </div>
+
+    <div class="family-grid reveal" style="transition-delay:0.3s">
+      <div class="family-card">
+        <div class="family-role">Paternal Grandparents · Parangkundram</div>
+        <div class="family-name">
+          Thiru. G.A. Arputharaj (Late)<br>
+          <span class="family-sub">Retired Headmaster</span><br>
+          Thirumathi. A. Roslind Jebakani<br>
+          <span class="family-sub">Retired Headmistress</span>
+        </div>
+      </div>
+      <div class="family-card">
+        <div class="family-role">Maternal Grandparents · Marudhupuram</div>
+        <div class="family-name">
+          Thiru. A. Madasami (Late)<br>
+          Thirumathi. M. Seniammal (Late)
+        </div>
+      </div>
+      <div class="family-card">
+        <div class="family-role">Parents of the Groom</div>
+        <div class="family-name">
+          Thiru. A. Janrajan Sellaiah M.A.<br>
+          <span class="family-sub">Retired Headmaster</span><br>
+          M. Saraswathi (alias) Suganthi M.A., BEd.<br>
+          <span class="family-sub">TATA Primary School, Keezhsurundai</span>
+        </div>
+      </div>
+      <div class="family-card">
+        <div class="family-role">The Groom</div>
+        <div class="family-name">
+          J. Jebas Godwin<br>
+          <span class="family-sub">DECE., BE · RET Tech Pvt. Ltd, Porur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRIDE'S FAMILY -->
+    <div class="reveal" style="transition-delay:0.35s">
+      <div class="family-section-title">👰 Bride's Family</div>
+    </div>
+
+    <div class="family-grid reveal" style="transition-delay:0.4s">
+      <div class="family-card">
+        <div class="family-role">Paternal Grandparents · Kurippankulam, Nazareth</div>
+        <div class="family-name">
+          Thiru. S. Edward Paul (Late)<br>
+          Thirumathi. E. Gnanamani (Late)
+        </div>
+      </div>
+      <div class="family-card">
+        <div class="family-role">Maternal Grandparents · Agappaikulam</div>
+        <div class="family-name">
+          Thiru. D. Sundharaj<br>
+          Thirumathi. S. Jebajothi
+        </div>
+      </div>
+      <div class="family-card">
+        <div class="family-role">Parents of the Bride</div>
+        <div class="family-name">
+          Thiru. E.Johnson Santhoshraj DE<br>
+          Thirumathi. J. Priscilla Juliet
+        </div>
+      </div>
+      <div class="family-card">
+        <div class="family-role">The Bride</div>
+        <div class="family-name">
+          J. Angel Jasmine<br>
+          <span class="family-sub">B.A., BEd., M.A. · Velankanni Group of Schools<br>Kodungaiyur, Chennai – 118</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEPTION HOSTS -->
+    <div class="reveal" style="transition-delay:0.45s">
+      <div class="family-section-title">🎉 Reception Hosted By</div>
+    </div>
+    <div class="family-grid reveal" style="transition-delay:0.5s; max-width:500px; margin-left:auto; margin-right:auto;">
+      <div class="family-card" style="grid-column:1/-1; max-width:420px; margin:0 auto;">
+        <div class="family-role">With Joy & Love</div>
+        <div class="family-name">
+          Thiru. S. Victor Abraham <span class="family-sub">· MTC</span><br>
+          Thirumathi. V. Jensi Nirmala <span class="family-sub">B.A.</span><br>
+          <span class="family-sub" style="font-size:0.88rem;">Children: V. Claston &amp; V. Klara</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFFICIANT -->
+    <div class="reveal" style="transition-delay:0.55s; text-align:center; margin-top:1.5rem;">
+      <div style="display:inline-block; border:1px solid rgba(201,168,76,0.3); padding:1rem 2rem; background:rgba(201,168,76,0.04);">
+        <div class="family-role" style="margin-bottom:0.4rem;">Officiant</div>
+        <div class="family-name">Rev. Immanuel Easter Rajan</div>
+        <div class="family-sub" style="margin-top:0.3rem;">Pastor, CSI Grace Church, Madhavaram</div>
+      </div>
+    </div>
+
+    <div class="couple-big reveal" style="transition-delay:0.6s">
+      <div class="couple-big-names">
+        Angel Jasmine
+        <span class="couple-big-amp">&</span>
+        Jebas Godwin
+      </div>
+      <div class="couple-united">United in the love of Christ · 25 · VI · 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- Gothic Divider 2 -->
+<div class="gothic-divider">
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#060E18" stroke="rgba(201,168,76,0.5)" stroke-width="1">
+      <path d="M0,0 L0,30 Q30,70 60,30 L60,0 Z"/>
+      <path d="M60,0 L60,30 Q90,70 120,30 L120,0 Z"/>
+      <path d="M120,0 L120,30 Q150,70 180,30 L180,0 Z"/>
+      <path d="M180,0 L180,30 Q210,70 240,30 L240,0 Z"/>
+      <path d="M240,0 L240,30 Q270,70 300,30 L300,0 Z"/>
+      <path d="M300,0 L300,30 Q330,70 360,30 L360,0 Z"/>
+      <path d="M360,0 L360,30 Q390,70 420,30 L420,0 Z"/>
+      <path d="M420,0 L420,30 Q450,70 480,30 L480,0 Z"/>
+      <path d="M480,0 L480,30 Q510,70 540,30 L540,0 Z"/>
+      <path d="M540,0 L540,30 Q570,70 600,30 L600,0 Z"/>
+      <path d="M600,0 L600,30 Q630,70 660,30 L660,0 Z"/>
+      <path d="M660,0 L660,30 Q690,70 720,30 L720,0 Z"/>
+      <path d="M720,0 L720,30 Q750,70 780,30 L780,0 Z"/>
+      <path d="M780,0 L780,30 Q810,70 840,30 L840,0 Z"/>
+      <path d="M840,0 L840,30 Q870,70 900,30 L900,0 Z"/>
+      <path d="M900,0 L900,30 Q930,70 960,30 L960,0 Z"/>
+      <path d="M960,0 L960,30 Q990,70 1020,30 L1020,0 Z"/>
+      <path d="M1020,0 L1020,30 Q1050,70 1080,30 L1080,0 Z"/>
+      <path d="M1080,0 L1080,30 Q1110,70 1140,30 L1140,0 Z"/>
+      <path d="M1140,0 L1140,30 Q1170,70 1200,30 L1200,0 Z"/>
+    </g>
+    <line x1="0" y1="78" x2="1200" y2="78" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ══════════════ EVENTS ══════════════ -->
+<section id="events">
+  <div class="section-inner">
+    <span class="section-label reveal">Join Us</span>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">Order of Celebrations</h2>
+    <div class="ornament reveal" style="transition-delay:0.2s">
+      <div class="ornament-line"></div>
+      <span class="ornament-cross">✝</span>
+      <div class="ornament-line"></div>
+    </div>
+
+    <div class="events-grid">
+      <div class="event-card reveal">
+        <div class="event-icon">⛪</div>
+        <div class="event-name">The Sacred Union</div>
+        <div class="event-title">Wedding Ceremony</div>
+        <div class="event-detail">
+          The solemnisation of holy vows before God and witnesses — a service of worship, Scripture, prayer, and the blessing of covenant love.
+          <br><br>
+          <em style="color:var(--gold-light);font-size:0.88rem;">Officiated by Rev. Immanuel Easter Rajan<br>Pastor, CSI Grace Church</em>
+        </div>
+        <div class="event-time">Thursday, 25 June 2026 · 5:00 PM onwards<br>CSI Grace Church, Madhavaram, Chennai – 60</div>
+      </div>
+
+      <div class="event-card reveal" style="transition-delay:0.15s">
+        <div class="event-icon">🌟</div>
+        <div class="event-name">Grand Celebration</div>
+        <div class="event-title">Wedding Reception</div>
+        <div class="event-detail">
+          A joyful reception to celebrate this blessed union — music, feasting, and the warmth of every beloved guest. Graciously hosted by Thiru. S. Victor Abraham &amp; family.
+        </div>
+        <div class="event-time">25 June 2026 · After the Ceremony<br>VAM Mahal A/C<br>No. 70, G.N.T Road, near Erukkancheri Signal</div>
+      </div>
+
+      <div class="event-card reveal" style="transition-delay:0.3s">
+        <div class="event-icon">🎊</div>
+        <div class="event-name">Groom's Side Welcome</div>
+        <div class="event-title">Welcome Celebration</div>
+        <div class="event-detail">
+          A warm and joyful welcome celebration hosted by the groom's family in Parangkundram — honouring the newly wed couple with love and blessings.
+        </div>
+        <div class="event-time">Monday, 29 June 2026 · 5:00 PM<br>DS Thirumana Mandapam<br>Parangkundram, Tenkasi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gothic Divider 3 -->
+<div class="gothic-divider">
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#0D1B2A" stroke="rgba(201,168,76,0.45)" stroke-width="1.2">
+      <path d="M0,80 L0,50 Q30,10 60,50 L60,80 Z"/>
+      <path d="M60,80 L60,50 Q90,10 120,50 L120,80 Z"/>
+      <path d="M120,80 L120,50 Q150,10 180,50 L180,80 Z"/>
+      <path d="M180,80 L180,50 Q210,10 240,50 L240,80 Z"/>
+      <path d="M240,80 L240,50 Q270,10 300,50 L300,80 Z"/>
+      <path d="M300,80 L300,50 Q330,10 360,50 L360,80 Z"/>
+      <path d="M360,80 L360,50 Q390,10 420,50 L420,80 Z"/>
+      <path d="M420,80 L420,50 Q450,10 480,50 L480,80 Z"/>
+      <path d="M480,80 L480,50 Q510,10 540,50 L540,80 Z"/>
+      <path d="M540,80 L540,50 Q570,10 600,50 L600,80 Z"/>
+      <path d="M600,80 L600,50 Q630,10 660,50 L660,80 Z"/>
+      <path d="M660,80 L660,50 Q690,10 720,50 L720,80 Z"/>
+      <path d="M720,80 L720,50 Q750,10 780,50 L780,80 Z"/>
+      <path d="M780,80 L780,50 Q810,10 840,50 L840,80 Z"/>
+      <path d="M840,80 L840,50 Q870,10 900,50 L900,80 Z"/>
+      <path d="M900,80 L900,50 Q930,10 960,50 L960,80 Z"/>
+      <path d="M960,80 L960,50 Q990,10 1020,50 L1020,80 Z"/>
+      <path d="M1020,80 L1020,50 Q1050,10 1080,50 L1080,80 Z"/>
+      <path d="M1080,80 L1080,50 Q1110,10 1140,50 L1140,80 Z"/>
+      <path d="M1140,80 L1140,50 Q1170,10 1200,50 L1200,80 Z"/>
+    </g>
+    <line x1="0" y1="2" x2="1200" y2="2" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ══════════════ COUPLE ══════════════ -->
+<section id="couple">
+  <div class="section-inner">
+    <span class="section-label reveal">Two Lives · One Calling</span>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">The Beloved</h2>
+    <div class="ornament reveal" style="transition-delay:0.2s">
+      <div class="ornament-line"></div>
+      <span class="ornament-cross">✦</span>
+      <div class="ornament-line"></div>
+    </div>
+
+    <div class="couple-layout">
+      <!-- Groom photo -->
+      <div class="reveal-left">
+        <div class="photo-frame">
+          <div class="photo-inner">
+            <div class="photo-placeholder-icon">📷</div>
+            <div class="photo-placeholder-text">Groom's Photo<br>Portrait Format</div>
+          </div>
+          <div class="frame-corner fc-tl"></div>
+          <div class="frame-corner fc-tr"></div>
+          <div class="frame-corner fc-bl"></div>
+          <div class="frame-corner fc-br"></div>
+        </div>
+      </div>
+      <div class="couple-bio reveal-right">
+        <div class="bio-name">Jebas Godwin</div>
+        <div class="bio-subtitle">The Groom · Son of Thiru. A. Janrajan Sellaiah</div>
+        <div class="bio-text">
+          Strong in faith and steadfast in character, J. Jebas Godwin holds qualifications in <strong style="color:var(--gold-light)">DECE. &amp; BE</strong> and serves with dedication at <strong style="color:var(--gold-light)">RET Tech Pvt. Ltd, Porur</strong>. Raised in the loving home of a Headmaster and a teacher in Parangkundram, he carries with him the values of diligence, integrity, and a deep trust in the Lord's provision.
+          <br><br>
+          Today he steps forward — not alone, but hand in hand with the one God has set apart for him.
+        </div>
+      </div>
+
+      <!-- Bride bio -->
+      <div class="couple-bio reveal-left" style="order:3;">
+        <div class="bio-name">Angel Jasmine</div>
+        <div class="bio-subtitle">The Bride · Daughter of Thiru. E.Johnson Santhoshraj</div>
+        <div class="bio-text">
+          Graceful and anchored in faith, J. Angel Jasmine holds <strong style="color:var(--gold-light)">B.A., BEd., &amp; M.A.</strong> and serves as an educator at <strong style="color:var(--gold-light)">Velankanni Group of Schools, Kodungaiyur, Chennai – 118</strong>. Raised in a home of devotion in Nazareth, she carries grace as both a name and a way of life.
+          <br><br>
+          On this sacred day she steps into covenant — to love, to serve, and to build a home rooted in Christ.
+        </div>
+      </div>
+      <!-- Bride photo -->
+      <div class="reveal-right" style="order:4;">
+        <div class="photo-frame">
+          <div class="photo-inner">
+            <div class="photo-placeholder-icon">📷</div>
+            <div class="photo-placeholder-text">Bride's Photo<br>Portrait Format</div>
+          </div>
+          <div class="frame-corner fc-tl"></div>
+          <div class="frame-corner fc-tr"></div>
+          <div class="frame-corner fc-bl"></div>
+          <div class="frame-corner fc-br"></div>
+        </div>
+      </div>
+
+      <div class="romantic-quote reveal" style="order:5; transition-delay:0.3s">
+        "I have found the one whom my soul loves."
+        <span class="quote-attr">Song of Solomon 3 : 4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gothic Divider 4 -->
+<div class="gothic-divider">
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#122236" stroke="rgba(201,168,76,0.4)" stroke-width="1">
+      <path d="M0,0 L0,30 Q30,70 60,30 L60,0 Z"/>
+      <path d="M60,0 L60,30 Q90,70 120,30 L120,0 Z"/>
+      <path d="M120,0 L120,30 Q150,70 180,30 L180,0 Z"/>
+      <path d="M180,0 L180,30 Q210,70 240,30 L240,0 Z"/>
+      <path d="M240,0 L240,30 Q270,70 300,30 L300,0 Z"/>
+      <path d="M300,0 L300,30 Q330,70 360,30 L360,0 Z"/>
+      <path d="M360,0 L360,30 Q390,70 420,30 L420,0 Z"/>
+      <path d="M420,0 L420,30 Q450,70 480,30 L480,0 Z"/>
+      <path d="M480,0 L480,30 Q510,70 540,30 L540,0 Z"/>
+      <path d="M540,0 L540,30 Q570,70 600,30 L600,0 Z"/>
+      <path d="M600,0 L600,30 Q630,70 660,30 L660,0 Z"/>
+      <path d="M660,0 L660,30 Q690,70 720,30 L720,0 Z"/>
+      <path d="M720,0 L720,30 Q750,70 780,30 L780,0 Z"/>
+      <path d="M780,0 L780,30 Q810,70 840,30 L840,0 Z"/>
+      <path d="M840,0 L840,30 Q870,70 900,30 L900,0 Z"/>
+      <path d="M900,0 L900,30 Q930,70 960,30 L960,0 Z"/>
+      <path d="M960,0 L960,30 Q990,70 1020,30 L1020,0 Z"/>
+      <path d="M1020,0 L1020,30 Q1050,70 1080,30 L1080,0 Z"/>
+      <path d="M1080,0 L1080,30 Q1110,70 1140,30 L1140,0 Z"/>
+      <path d="M1140,0 L1140,30 Q1170,70 1200,30 L1200,0 Z"/>
+    </g>
+    <line x1="0" y1="78" x2="1200" y2="78" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ══════════════ RSVP ══════════════ -->
+<section id="rsvp">
+  <div class="section-inner text-center">
+    <span class="section-label reveal">Your Presence is Requested</span>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">Kindly Respond</h2>
+    <div class="ornament reveal" style="transition-delay:0.2s">
+      <div class="ornament-line"></div>
+      <span class="ornament-cross">✝</span>
+      <div class="ornament-line"></div>
+    </div>
+    <p class="rsvp-body reveal" style="transition-delay:0.3s">
+      We would be deeply honoured to have you join us as we celebrate this sacred union. Please reach out to the family to confirm your presence.
+    </p>
+    <div class="rsvp-deadline reveal" style="transition-delay:0.4s">
+      Kindly respond by · 15th June 2026
+    </div>
+    <div class="reveal" style="transition-delay:0.5s; display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;">
+      <a href="https://wa.me/919840123658?text=Hello%21%20I%20am%20confirming%20my%20attendance%20at%20Angel%20Jasmine%20%26%20Jebas%20Godwin%27s%20wedding%20on%2025%20June%202026." class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        E.Johnson · 98401 23658
+      </a>
+      <a href="https://wa.me/919342980743?text=Hello%21%20I%20am%20confirming%20my%20attendance%20at%20Angel%20Jasmine%20%26%20Jebas%20Godwin%27s%20wedding%20on%2025%20June%202026." class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Priscilla · 93429 80743
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Gothic Divider 5 -->
+<div class="gothic-divider">
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#0D1B2A" stroke="rgba(201,168,76,0.4)" stroke-width="1.2">
+      <path d="M0,80 L0,50 Q30,10 60,50 L60,80 Z"/>
+      <path d="M60,80 L60,50 Q90,10 120,50 L120,80 Z"/>
+      <path d="M120,80 L120,50 Q150,10 180,50 L180,80 Z"/>
+      <path d="M180,80 L180,50 Q210,10 240,50 L240,80 Z"/>
+      <path d="M240,80 L240,50 Q270,10 300,50 L300,80 Z"/>
+      <path d="M300,80 L300,50 Q330,10 360,50 L360,80 Z"/>
+      <path d="M360,80 L360,50 Q390,10 420,50 L420,80 Z"/>
+      <path d="M420,80 L420,50 Q450,10 480,50 L480,80 Z"/>
+      <path d="M480,80 L480,50 Q510,10 540,50 L540,80 Z"/>
+      <path d="M540,80 L540,50 Q570,10 600,50 L600,80 Z"/>
+      <path d="M600,80 L600,50 Q630,10 660,50 L660,80 Z"/>
+      <path d="M660,80 L660,50 Q690,10 720,50 L720,80 Z"/>
+      <path d="M720,80 L720,50 Q750,10 780,50 L780,80 Z"/>
+      <path d="M780,80 L780,50 Q810,10 840,50 L840,80 Z"/>
+      <path d="M840,80 L840,50 Q870,10 900,50 L900,80 Z"/>
+      <path d="M900,80 L900,50 Q930,10 960,50 L960,80 Z"/>
+      <path d="M960,80 L960,50 Q990,10 1020,50 L1020,80 Z"/>
+      <path d="M1020,80 L1020,50 Q1050,10 1080,50 L1080,80 Z"/>
+      <path d="M1080,80 L1080,50 Q1110,10 1140,50 L1140,80 Z"/>
+      <path d="M1140,80 L1140,50 Q1170,10 1200,50 L1200,80 Z"/>
+    </g>
+    <line x1="0" y1="2" x2="1200" y2="2" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ══════════════ DETAILS ══════════════ -->
+<section id="details">
+  <div class="section-inner">
+    <span class="section-label reveal">Everything You Need</span>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">Helpful Details</h2>
+    <div class="ornament reveal" style="transition-delay:0.2s">
+      <div class="ornament-line"></div>
+      <span class="ornament-cross">✦</span>
+      <div class="ornament-line"></div>
+    </div>
+
+    <div class="details-grid">
+      <div class="detail-card reveal">
+        <div class="detail-icon">#️⃣</div>
+        <div class="detail-label">Wedding Hashtag</div>
+        <div class="detail-title">Social Media</div>
+        <div class="detail-text">Share your photos and memories<br><span class="hashtag-big">#AngelJasmineWeds2026</span></div>
+      </div>
+      <div class="detail-card reveal" style="transition-delay:0.1s">
+        <div class="detail-icon">🌤️</div>
+        <div class="detail-label">Weather</div>
+        <div class="detail-title">June in Chennai</div>
+        <div class="detail-text">Expect warm and humid weather — approximately 32–36°C. Light, breathable fabrics are recommended. The evening ceremony begins at 5:00 PM.</div>
+      </div>
+      <div class="detail-card reveal" style="transition-delay:0.2s">
+        <div class="detail-icon">🏛️</div>
+        <div class="detail-label">Reception Venue</div>
+        <div class="detail-title">VAM Mahal A/C</div>
+        <div class="detail-text">No. 70, G.N.T Road (Grand Northern Trunk Road), near Erukkancheri Signal, Chennai. Air-conditioned hall. Ample parking available.</div>
+      </div>
+      <div class="detail-card reveal" style="transition-delay:0.3s">
+        <div class="detail-icon">👗</div>
+        <div class="detail-label">Attire</div>
+        <div class="detail-title">Dress Code</div>
+        <div class="detail-text">
+          <strong style="color:var(--gold-light)">Church Ceremony:</strong> Modest church attire<br>
+          <strong style="color:var(--gold-light)">Reception:</strong> Formal / Traditional<br>
+          Sarees, churidars, suits all welcome. Colour palette: ivory, gold &amp; blush.
+        </div>
+      </div>
+      <div class="detail-card reveal" style="transition-delay:0.4s">
+        <div class="detail-icon">🚌</div>
+        <div class="detail-label">Getting There</div>
+        <div class="detail-title">Transport</div>
+        <div class="detail-text">CSI Grace Church, Madhavaram, Chennai – 60. VAM Mahal on GNT Road near Erukkancheri Signal — accessible by auto, cab &amp; public bus.</div>
+      </div>
+      <div class="detail-card reveal" style="transition-delay:0.5s">
+        <div class="detail-icon">📞</div>
+        <div class="detail-label">Contact</div>
+        <div class="detail-title">Reach Us</div>
+        <div class="detail-text">
+          <strong style="color:var(--gold-light)">E.Johnson Santhoshraj</strong> · 98401 23658<br>
+          <strong style="color:var(--gold-light)">Priscilla Juliet</strong> · 93429 80743<br>
+          <strong style="color:var(--gold-light)">j.Libya Smilen</strong> B.A., M.A.<br>
+          <span style="opacity:0.75">Jeyam Television</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gothic Divider 6 -->
+<div class="gothic-divider">
+  <svg viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#060E18" stroke="rgba(201,168,76,0.4)" stroke-width="1">
+      <path d="M0,0 L0,30 Q30,70 60,30 L60,0 Z"/>
+      <path d="M60,0 L60,30 Q90,70 120,30 L120,0 Z"/>
+      <path d="M120,0 L120,30 Q150,70 180,30 L180,0 Z"/>
+      <path d="M180,0 L180,30 Q210,70 240,30 L240,0 Z"/>
+      <path d="M240,0 L240,30 Q270,70 300,30 L300,0 Z"/>
+      <path d="M300,0 L300,30 Q330,70 360,30 L360,0 Z"/>
+      <path d="M360,0 L360,30 Q390,70 420,30 L420,0 Z"/>
+      <path d="M420,0 L420,30 Q450,70 480,30 L480,0 Z"/>
+      <path d="M480,0 L480,30 Q510,70 540,30 L540,0 Z"/>
+      <path d="M540,0 L540,30 Q570,70 600,30 L600,0 Z"/>
+      <path d="M600,0 L600,30 Q630,70 660,30 L660,0 Z"/>
+      <path d="M660,0 L660,30 Q690,70 720,30 L720,0 Z"/>
+      <path d="M720,0 L720,30 Q750,70 780,30 L780,0 Z"/>
+      <path d="M780,0 L780,30 Q810,70 840,30 L840,0 Z"/>
+      <path d="M840,0 L840,30 Q870,70 900,30 L900,0 Z"/>
+      <path d="M900,0 L900,30 Q930,70 960,30 L960,0 Z"/>
+      <path d="M960,0 L960,30 Q990,70 1020,30 L1020,0 Z"/>
+      <path d="M1020,0 L1020,30 Q1050,70 1080,30 L1080,0 Z"/>
+      <path d="M1080,0 L1080,30 Q1110,70 1140,30 L1140,0 Z"/>
+      <path d="M1140,0 L1140,30 Q1170,70 1200,30 L1200,0 Z"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ══════════════ COUNTDOWN ══════════════ -->
+<section id="countdown">
+  <canvas id="countdown-canvas"></canvas>
+
+  <!-- LEFT ROYAL LAMP -->
+  <div class="lamp-wrap lamp-left">
+    <div class="royal-lamp" aria-hidden="true">
+      <span class="lamp-halo"></span>
+      <span class="lamp-hook"></span>
+      <span class="lamp-crown"></span>
+      <span class="lamp-cage"></span>
+      <span class="lamp-flame"></span>
+      <span class="lamp-pole"></span>
+      <span class="lamp-knob lamp-knob-top"></span>
+      <span class="lamp-knob lamp-knob-mid"></span>
+      <span class="lamp-knob lamp-knob-low"></span>
+      <span class="lamp-base"></span>
+    </div>
+    <svg class="lamp-svg" viewBox="0 0 120 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="flameCore" cx="50%" cy="60%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+          <stop offset="30%" stop-color="#FFF4A0" stop-opacity="1"/>
+          <stop offset="70%" stop-color="#FFAA20" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#FF6600" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="lampGlassGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFD060" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#C9780A" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="outerHalo" cx="50%" cy="40%" r="50%">
+          <stop offset="0%" stop-color="#FFB020" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="poleGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#9E7A2E"/>
+          <stop offset="40%" stop-color="#E8C97A"/>
+          <stop offset="70%" stop-color="#C9A84C"/>
+          <stop offset="100%" stop-color="#7A5A1A"/>
+        </linearGradient>
+        <linearGradient id="baseGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C9A84C"/>
+          <stop offset="50%" stop-color="#E8C97A"/>
+          <stop offset="100%" stop-color="#7A5A1A"/>
+        </linearGradient>
+        <filter id="lampGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Ambient outer halo -->
+      <ellipse cx="60" cy="115" rx="55" ry="60" fill="url(#outerHalo)" opacity="0.8">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="2.8s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- ── BASE PLINTH ── -->
+      <rect x="28" y="398" width="64" height="14" rx="3" fill="url(#baseGrad)"/>
+      <!-- decorative moulding on base -->
+      <rect x="22" y="392" width="76" height="8" rx="2" fill="url(#baseGrad)"/>
+      <rect x="30" y="388" width="60" height="6" rx="1" fill="#C9A84C" opacity="0.7"/>
+
+      <!-- ── POLE SHAFT ── -->
+      <rect x="54" y="210" width="12" height="182" fill="url(#poleGrad)"/>
+      <!-- pole highlight -->
+      <rect x="57" y="210" width="3" height="182" fill="rgba(255,230,140,0.3)"/>
+
+      <!-- ── POLE KNOBS (decorative) ── -->
+      <ellipse cx="60" cy="320" rx="11" ry="7" fill="url(#baseGrad)"/>
+      <ellipse cx="60" cy="280" rx="9"  ry="5" fill="url(#baseGrad)"/>
+      <ellipse cx="60" cy="245" rx="9"  ry="5" fill="url(#baseGrad)"/>
+
+      <!-- ── COLLAR / NECK below lamp head ── -->
+      <path d="M38,210 Q60,200 82,210 L85,222 Q60,218 35,222 Z" fill="url(#baseGrad)"/>
+      <!-- decorative rings -->
+      <ellipse cx="60" cy="222" rx="26" ry="5" fill="url(#baseGrad)"/>
+      <ellipse cx="60" cy="218" rx="22" ry="4" fill="#E8C97A" opacity="0.7"/>
+
+      <!-- ── LAMP BODY (lantern cage) ── -->
+      <!-- outer cage top dome -->
+      <path d="M25,180 Q60,155 95,180 L95,205 Q60,215 25,205 Z" fill="url(#baseGrad)" opacity="0.9"/>
+      <!-- cage ribs (vertical) -->
+      <line x1="35" y1="180" x2="32" y2="208" stroke="#C9A84C" stroke-width="2.5"/>
+      <line x1="46" y1="170" x2="44" y2="210" stroke="#C9A84C" stroke-width="2.5"/>
+      <line x1="60" y1="166" x2="60" y2="212" stroke="#C9A84C" stroke-width="2.5"/>
+      <line x1="74" y1="170" x2="76" y2="210" stroke="#C9A84C" stroke-width="2.5"/>
+      <line x1="85" y1="180" x2="88" y2="208" stroke="#C9A84C" stroke-width="2.5"/>
+      <!-- Glass panels (warm glow fill) -->
+      <path d="M35,182 L32,207 L44,210 L46,172 Z" fill="url(#lampGlassGlow)">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+      </path>
+      <path d="M46,172 L44,210 L60,212 L60,167 Z" fill="url(#lampGlassGlow)">
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="2.4s" repeatCount="indefinite"/>
+      </path>
+      <path d="M60,167 L60,212 L76,210 L74,172 Z" fill="url(#lampGlassGlow)">
+        <animate attributeName="opacity" values="0.65;1;0.65" dur="3s" repeatCount="indefinite"/>
+      </path>
+      <path d="M74,172 L76,210 L88,207 L85,182 Z" fill="url(#lampGlassGlow)">
+        <animate attributeName="opacity" values="0.6;0.95;0.6" dur="2.6s" repeatCount="indefinite"/>
+      </path>
+      <!-- cage bottom ring -->
+      <ellipse cx="60" cy="210" rx="30" ry="6" fill="url(#baseGrad)"/>
+      <!-- ornate finial on top of cage -->
+      <path d="M48,178 Q60,160 72,178" fill="none" stroke="#C9A84C" stroke-width="2"/>
+      <ellipse cx="60" cy="165" rx="8" ry="10" fill="url(#baseGrad)"/>
+      <ellipse cx="60" cy="158" rx="5" ry="5"  fill="#E8C97A"/>
+      <circle  cx="60" cy="153" r="4"           fill="url(#baseGrad)"/>
+      <circle  cx="60" cy="149" r="2.5"         fill="#FFE090"/>
+      <!-- decorative scrollwork -->
+      <path d="M25,185 Q18,175 22,165 Q26,158 32,162" fill="none" stroke="#C9A84C" stroke-width="1.8"/>
+      <path d="M95,185 Q102,175 98,165 Q94,158 88,162" fill="none" stroke="#C9A84C" stroke-width="1.8"/>
+
+      <!-- ── FLAME ── -->
+      <g filter="url(#lampGlow)">
+        <!-- outer flame -->
+        <path d="M60,168 Q68,155 65,138 Q62,120 60,112 Q58,120 55,138 Q52,155 60,168 Z"
+              fill="url(#flameCore)" opacity="0.85">
+          <animateTransform attributeName="transform" type="scale" additive="sum"
+            values="1,1;1.06,0.94;0.95,1.05;1.04,0.96;1,1"
+            keyTimes="0;0.25;0.5;0.75;1" dur="1.6s" repeatCount="indefinite"
+            origin="60 155"/>
+        </path>
+        <!-- inner bright core -->
+        <path d="M60,163 Q64,154 62,143 Q60,133 60,128 Q58,133 58,143 Q56,154 60,163 Z"
+              fill="#FFFDE0" opacity="0.9">
+          <animateTransform attributeName="transform" type="scale" additive="sum"
+            values="1,1;1.08,0.92;1,1" keyTimes="0;0.5;1" dur="1.2s" repeatCount="indefinite"
+            origin="60 148"/>
+        </path>
+      </g>
+
+      <!-- ── FLOOR GLOW ── -->
+      <ellipse cx="60" cy="412" rx="45" ry="8" fill="rgba(201,168,76,0.18)">
+        <animate attributeName="rx" values="40;50;40" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.12;0.25;0.12" dur="2.8s" repeatCount="indefinite"/>
+      </ellipse>
+    </svg>
+    <div class="lamp-floor-glow"></div>
+  </div>
+
+  <!-- RIGHT ROYAL LAMP (mirrored with use) -->
+  <div class="lamp-wrap lamp-right">
+    <div class="royal-lamp" aria-hidden="true">
+      <span class="lamp-halo"></span>
+      <span class="lamp-hook"></span>
+      <span class="lamp-crown"></span>
+      <span class="lamp-cage"></span>
+      <span class="lamp-flame"></span>
+      <span class="lamp-pole"></span>
+      <span class="lamp-knob lamp-knob-top"></span>
+      <span class="lamp-knob lamp-knob-mid"></span>
+      <span class="lamp-knob lamp-knob-low"></span>
+      <span class="lamp-base"></span>
+    </div>
+    <svg class="lamp-svg" viewBox="0 0 120 420" xmlns="http://www.w3.org/2000/svg" style="transform:scaleX(-1)">
+      <defs>
+        <radialGradient id="flameCore2" cx="50%" cy="60%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="30%" stop-color="#FFF4A0"/>
+          <stop offset="70%" stop-color="#FFAA20" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#FF6600" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="lampGlassGlow2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFD060" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#C9780A" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="outerHalo2" cx="50%" cy="40%" r="50%">
+          <stop offset="0%" stop-color="#FFB020" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="poleGrad2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#9E7A2E"/>
+          <stop offset="40%" stop-color="#E8C97A"/>
+          <stop offset="70%" stop-color="#C9A84C"/>
+          <stop offset="100%" stop-color="#7A5A1A"/>
+        </linearGradient>
+        <linearGradient id="baseGrad2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C9A84C"/>
+          <stop offset="50%" stop-color="#E8C97A"/>
+          <stop offset="100%" stop-color="#7A5A1A"/>
+        </linearGradient>
+        <filter id="lampGlow2" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <ellipse cx="60" cy="115" rx="55" ry="60" fill="url(#outerHalo2)" opacity="0.8">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="3.1s" repeatCount="indefinite"/>
+      </ellipse>
+      <rect x="28" y="398" width="64" height="14" rx="3" fill="url(#baseGrad2)"/>
+      <rect x="22" y="392" width="76" height="8"  rx="2" fill="url(#baseGrad2)"/>
+      <rect x="30" y="388" width="60" height="6"  rx="1" fill="#C9A84C" opacity="0.7"/>
+      <rect x="54" y="210" width="12" height="182" fill="url(#poleGrad2)"/>
+      <rect x="57" y="210" width="3"  height="182" fill="rgba(255,230,140,0.3)"/>
+      <ellipse cx="60" cy="320" rx="11" ry="7" fill="url(#baseGrad2)"/>
+      <ellipse cx="60" cy="280" rx="9"  ry="5" fill="url(#baseGrad2)"/>
+      <ellipse cx="60" cy="245" rx="9"  ry="5" fill="url(#baseGrad2)"/>
+      <path d="M38,210 Q60,200 82,210 L85,222 Q60,218 35,222 Z" fill="url(#baseGrad2)"/>
+      <ellipse cx="60" cy="222" rx="26" ry="5" fill="url(#baseGrad2)"/>
+      <ellipse cx="60" cy="218" rx="22" ry="4" fill="#E8C97A" opacity="0.7"/>
+      <path d="M25,180 Q60,155 95,180 L95,205 Q60,215 25,205 Z" fill="url(#baseGrad2)" opacity="0.9"/>
+      <line x1="35" y1="180" x2="32" y2="208" stroke="#C9A84C" stroke-width="2.5"/>
+      <line x1="46" y1="170" x2="44" y2="210" stroke="#C9A84C" stroke-width="2.5"/>
+      <line x1="60" y1="166" x2="60" y2="212" stroke="#C9A84C" stroke-width="2.5"/>
+      <line x1="74" y1="170" x2="76" y2="210" stroke="#C9A84C" stroke-width="2.5"/>
+      <line x1="85" y1="180" x2="88" y2="208" stroke="#C9A84C" stroke-width="2.5"/>
+      <path d="M35,182 L32,207 L44,210 L46,172 Z" fill="url(#lampGlassGlow2)">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/>
+      </path>
+      <path d="M46,172 L44,210 L60,212 L60,167 Z" fill="url(#lampGlassGlow2)">
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="2.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M60,167 L60,212 L76,210 L74,172 Z" fill="url(#lampGlassGlow2)">
+        <animate attributeName="opacity" values="0.65;1;0.65" dur="2.9s" repeatCount="indefinite"/>
+      </path>
+      <path d="M74,172 L76,210 L88,207 L85,182 Z" fill="url(#lampGlassGlow2)">
+        <animate attributeName="opacity" values="0.6;0.95;0.6" dur="2.7s" repeatCount="indefinite"/>
+      </path>
+      <ellipse cx="60" cy="210" rx="30" ry="6"  fill="url(#baseGrad2)"/>
+      <path d="M48,178 Q60,160 72,178" fill="none" stroke="#C9A84C" stroke-width="2"/>
+      <ellipse cx="60" cy="165" rx="8" ry="10"  fill="url(#baseGrad2)"/>
+      <ellipse cx="60" cy="158" rx="5" ry="5"   fill="#E8C97A"/>
+      <circle  cx="60" cy="153" r="4"            fill="url(#baseGrad2)"/>
+      <circle  cx="60" cy="149" r="2.5"          fill="#FFE090"/>
+      <path d="M25,185 Q18,175 22,165 Q26,158 32,162" fill="none" stroke="#C9A84C" stroke-width="1.8"/>
+      <path d="M95,185 Q102,175 98,165 Q94,158 88,162" fill="none" stroke="#C9A84C" stroke-width="1.8"/>
+      <g filter="url(#lampGlow2)">
+        <path d="M60,168 Q68,155 65,138 Q62,120 60,112 Q58,120 55,138 Q52,155 60,168 Z"
+              fill="url(#flameCore2)" opacity="0.85">
+          <animateTransform attributeName="transform" type="scale" additive="sum"
+            values="1,1;1.05,0.95;0.96,1.04;1.04,0.97;1,1"
+            keyTimes="0;0.25;0.5;0.75;1" dur="1.8s" repeatCount="indefinite"
+            origin="60 155"/>
+        </path>
+        <path d="M60,163 Q64,154 62,143 Q60,133 60,128 Q58,133 58,143 Q56,154 60,163 Z"
+              fill="#FFFDE0" opacity="0.9">
+          <animateTransform attributeName="transform" type="scale" additive="sum"
+            values="1,1;1.08,0.92;1,1" keyTimes="0;0.5;1" dur="1.3s" repeatCount="indefinite"
+            origin="60 148"/>
+        </path>
+      </g>
+      <ellipse cx="60" cy="412" rx="45" ry="8" fill="rgba(201,168,76,0.18)">
+        <animate attributeName="rx" values="40;50;40" dur="3.1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.12;0.25;0.12" dur="3.1s" repeatCount="indefinite"/>
+      </ellipse>
+    </svg>
+    <div class="lamp-floor-glow"></div>
+  </div>
+
+  <!-- COUNTDOWN CONTENT -->
+  <div class="section-inner text-center" style="position:relative;z-index:3;">
+    <span class="section-label reveal">United in Christ · 25 June 2026</span>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">They Said "I Do"</h2>
+    <div class="ornament reveal" style="transition-delay:0.2s">
+      <div class="ornament-line"></div>
+      <span class="ornament-cross">✦</span>
+      <div class="ornament-line"></div>
+    </div>
+    <div class="countdown-grid reveal" style="transition-delay:0.3s">
+      <div class="cd-unit">
+        <div class="cd-number" id="cd-days">✝</div>
+        <div class="cd-label" id="cd-label-days">Blessed</div>
+      </div>
+      <div class="cd-colon">·</div>
+      <div class="cd-unit">
+        <div class="cd-number" id="cd-hours">✝</div>
+        <div class="cd-label" id="cd-label-hours">United</div>
+      </div>
+      <div class="cd-colon">·</div>
+      <div class="cd-unit">
+        <div class="cd-number" id="cd-minutes">✝</div>
+        <div class="cd-label" id="cd-label-minutes">Forever</div>
+      </div>
+      <div class="cd-colon">·</div>
+      <div class="cd-unit">
+        <div class="cd-number" id="cd-seconds">✝</div>
+        <div class="cd-label" id="cd-label-seconds">Praise</div>
+      </div>
+    </div>
+    <div class="reveal mt-2" style="transition-delay:0.4s">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--blush);margin-top:2rem;line-height:1.8;">
+        "What God has joined together, let no one separate." — Matthew 19:6
+      </p>
+      <p style="font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.22em;color:var(--gold);margin-top:1.2rem;text-transform:uppercase;">
+        ✝ &nbsp; Angel Jasmine &amp; Jebas Godwin are Married &nbsp; ✝
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-cross">✝</div>
+  <div class="footer-names">Angel Jasmine & Jebas Godwin</div>
+  <div class="footer-date">25 · June · 2026 · CSI Grace Church · Madhavaram, Chennai</div>
+  <div class="social-links">
+    <a href="#">Instagram</a>
+    <span style="color:var(--gold-dark);opacity:0.4">·</span>
+    <a href="#">Facebook</a>
+    <span style="color:var(--gold-dark);opacity:0.4">·</span>
+    <a href="#">Pinterest</a>
+    <span style="color:var(--gold-dark);opacity:0.4">·</span>
+    <a href="#">#AngelJasmineWeds2026</a>
+  </div>
+  <div class="footer-copy">
+    Designed with love & faith · Isaiah 54:10
+  </div>
+</footer>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+// Language toggle
+const languageToggle = document.getElementById('language-toggle');
+let currentLanguage = localStorage.getItem('invitationLanguage') || 'en';
+
+const translations = {
+  en: {
+    pageTitle: 'Jebas weds Angel',
+    toggleLabel: 'Switch language to Tamil',
+    items: {
+      '.peek-label': 'Wedding Invitation',
+      '.peek-salutation': 'With prayerful hearts, we invite you to celebrate',
+      '.peek-date': '25 June 2026<br>CSI Grace Church, Madhavaram',
+      '.peek-verse': '"This matter is from the Lord."',
+      '.intro-title': 'A blessed celebration awaits',
+      'nav a:nth-child(1)': 'Blessing',
+      'nav a:nth-child(2)': 'Events',
+      'nav a:nth-child(3)': 'The Couple',
+      'nav a:nth-child(4)': 'RSVP',
+      'nav a:nth-child(5)': 'Details',
+      'nav a:nth-child(6)': 'Countdown',
+      '.scripture-banner': '"This matter is from the Lord." — Genesis 24:50',
+      '.hero-date': 'The Twenty-Fifth Day of June · 2026',
+      '.hero-location': 'CSI Grace Church, Madhavaram, Chennai',
+      '.scroll-hint span': 'Scroll',
+      '#blessing .section-label': 'With Grateful Hearts',
+      '.blessing-verse': '"This matter is from the Lord."',
+      '.verse-ref': 'Adi (Genesis) 24 : 50',
+      '#blessing .family-section-title::at(0)': '🤵 Groom\'s Family',
+      '#blessing .family-section-title::at(1)': '👰 Bride\'s Family',
+      '#blessing .family-section-title::at(2)': '🎉 Reception Hosted By',
+      '#blessing .family-card:nth-child(1) .family-role::at(0)': 'Paternal Grandparents · Parangkundram',
+      '#blessing .family-card:nth-child(1) .family-sub:nth-of-type(1)::at(0)': 'Retired Headmaster',
+      '#blessing .family-card:nth-child(1) .family-sub:nth-of-type(2)::at(0)': 'Retired Headmistress',
+      '#blessing .family-card:nth-child(2) .family-role::at(0)': 'Maternal Grandparents · Marudhupuram',
+      '#blessing .family-card:nth-child(3) .family-role::at(0)': 'Parents of the Groom',
+      '#blessing .family-card:nth-child(3) .family-sub:nth-of-type(1)::at(0)': 'Retired Headmaster',
+      '#blessing .family-card:nth-child(3) .family-sub:nth-of-type(2)::at(0)': 'TATA Primary School, Keezhsurundai',
+      '#blessing .family-card:nth-child(4) .family-role::at(0)': 'The Groom',
+      '#blessing .family-card:nth-child(1) .family-role::at(1)': 'Paternal Grandparents · Kurippankulam, Nazareth',
+      '#blessing .family-card:nth-child(2) .family-role::at(1)': 'Maternal Grandparents · Agappaikulam',
+      '#blessing .family-card:nth-child(3) .family-role::at(1)': 'Parents of the Bride',
+      '#blessing .family-card:nth-child(4) .family-role::at(1)': 'The Bride',
+      '#blessing .family-card:nth-child(1) .family-role::at(2)': 'With Joy & Love',
+      '#blessing .family-card:nth-child(1) .family-sub[style]::at(0)': 'Children: V. Claston &amp; V. Klara',
+      '#blessing .reveal[style*="text-align:center"] .family-role': 'Officiant',
+      '#blessing .reveal[style*="text-align:center"] .family-sub': 'Pastor, CSI Grace Church, Madhavaram',
+      '.couple-united': 'United in the love of Christ · 25 · VI · 2026',
+      '#events .section-label': 'Join Us',
+      '#events .section-title': 'Order of Celebrations',
+      '.event-card:nth-child(1) .event-name': 'The Sacred Union',
+      '.event-card:nth-child(1) .event-title': 'Wedding Ceremony',
+      '.event-card:nth-child(1) .event-detail': 'The solemnisation of holy vows before God and witnesses — a service of worship, Scripture, prayer, and the blessing of covenant love.<br><br><em style="color:var(--gold-light);font-size:0.88rem;">Officiated by Rev. Immanuel Easter Rajan<br>Pastor, CSI Grace Church</em>',
+      '.event-card:nth-child(1) .event-time': 'Thursday, 25 June 2026 · 5:00 PM onwards<br>CSI Grace Church, Madhavaram, Chennai – 60',
+      '.event-card:nth-child(2) .event-name': 'Grand Celebration',
+      '.event-card:nth-child(2) .event-title': 'Wedding Reception',
+      '.event-card:nth-child(2) .event-detail': 'A joyful reception to celebrate this blessed union — music, feasting, and the warmth of every beloved guest. Graciously hosted by Thiru. S. Victor Abraham &amp; family.',
+      '.event-card:nth-child(2) .event-time': '25 June 2026 · After the Ceremony<br>VAM Mahal A/C<br>No. 70, G.N.T Road, near Erukkancheri Signal',
+      '.event-card:nth-child(3) .event-name': 'Groom\'s Side Welcome',
+      '.event-card:nth-child(3) .event-title': 'Welcome Celebration',
+      '.event-card:nth-child(3) .event-detail': 'A warm and joyful welcome celebration hosted by the groom\'s family in Parangkundram — honouring the newly wed couple with love and blessings.',
+      '.event-card:nth-child(3) .event-time': 'Monday, 29 June 2026 · 5:00 PM<br>DS Thirumana Mandapam<br>Parangkundram, Tenkasi',
+      '#couple .section-label': 'Two Lives · One Calling',
+      '#couple .section-title': 'The Beloved',
+      '.photo-placeholder-text::at(0)': 'Groom\'s Photo<br>Portrait Format',
+      '.photo-placeholder-text::at(1)': 'Bride\'s Photo<br>Portrait Format',
+      '.couple-bio .bio-subtitle::at(0)': 'The Groom · Son of Thiru. A. Janrajan Sellaiah',
+      '.couple-bio .bio-text::at(0)': 'Strong in faith and steadfast in character, J. Jebas Godwin holds qualifications in <strong style="color:var(--gold-light)">DECE. &amp; BE</strong> and serves with dedication at <strong style="color:var(--gold-light)">RET Tech Pvt. Ltd, Porur</strong>. Raised in the loving home of a Headmaster and a teacher in Parangkundram, he carries with him the values of diligence, integrity, and a deep trust in the Lord\'s provision.<br><br>Today he steps forward — not alone, but hand in hand with the one God has set apart for him.',
+      '.couple-bio .bio-subtitle::at(1)': 'The Bride · Daughter of Thiru. E.Johnson Santhoshraj',
+      '.couple-bio .bio-text::at(1)': 'Graceful and anchored in faith, J. Angel Jasmine holds <strong style="color:var(--gold-light)">B.A., BEd., &amp; M.A.</strong> and serves as an educator at <strong style="color:var(--gold-light)">Velankanni Group of Schools, Kodungaiyur, Chennai – 118</strong>. Raised in a home of devotion in Nazareth, she carries grace as both a name and a way of life.<br><br>On this sacred day she steps into covenant — to love, to serve, and to build a home rooted in Christ.',
+      '.romantic-quote': '"I have found the one whom my soul loves."<span class="quote-attr">Song of Solomon 3 : 4</span>',
+      '#rsvp .section-label': 'Your Presence is Requested',
+      '#rsvp .section-title': 'Kindly Respond',
+      '.rsvp-body': 'We would be deeply honoured to have you join us as we celebrate this sacred union. Please reach out to the family to confirm your presence.',
+      '.rsvp-deadline': 'Kindly respond by · 15th June 2026',
+      '#details .section-label': 'Everything You Need',
+      '#details .section-title': 'Helpful Details',
+      '.detail-card:nth-child(1) .detail-label': 'Wedding Hashtag',
+      '.detail-card:nth-child(1) .detail-title': 'Social Media',
+      '.detail-card:nth-child(1) .detail-text': 'Share your photos and memories<br><span class="hashtag-big">#AngelJasmineWeds2026</span>',
+      '.detail-card:nth-child(2) .detail-label': 'Weather',
+      '.detail-card:nth-child(2) .detail-title': 'June in Chennai',
+      '.detail-card:nth-child(2) .detail-text': 'Expect warm and humid weather — approximately 32–36°C. Light, breathable fabrics are recommended. The evening ceremony begins at 5:00 PM.',
+      '.detail-card:nth-child(3) .detail-label': 'Reception Venue',
+      '.detail-card:nth-child(3) .detail-title': 'VAM Mahal A/C',
+      '.detail-card:nth-child(3) .detail-text': 'No. 70, G.N.T Road (Grand Northern Trunk Road), near Erukkancheri Signal, Chennai. Air-conditioned hall. Ample parking available.',
+      '.detail-card:nth-child(4) .detail-label': 'Attire',
+      '.detail-card:nth-child(4) .detail-title': 'Dress Code',
+      '.detail-card:nth-child(4) .detail-text': '<strong style="color:var(--gold-light)">Church Ceremony:</strong> Modest church attire<br><strong style="color:var(--gold-light)">Reception:</strong> Formal / Traditional<br>Sarees, churidars, suits all welcome. Colour palette: ivory, gold &amp; blush.',
+      '.detail-card:nth-child(5) .detail-label': 'Getting There',
+      '.detail-card:nth-child(5) .detail-title': 'Transport',
+      '.detail-card:nth-child(5) .detail-text': 'CSI Grace Church, Madhavaram, Chennai – 60. VAM Mahal on GNT Road near Erukkancheri Signal — accessible by auto, cab &amp; public bus.',
+      '.detail-card:nth-child(6) .detail-label': 'Contact',
+      '.detail-card:nth-child(6) .detail-title': 'Reach Us',
+      '#countdown .section-label': 'United in Christ · 25 June 2026',
+      '#countdown .section-title': 'They Said "I Do"',
+      '#cd-label-days': 'Days',
+      '#cd-label-hours': 'Hours',
+      '#cd-label-minutes': 'Minutes',
+      '#cd-label-seconds': 'Seconds',
+      '#countdown .mt-2 p:nth-child(1)': '"What God has joined together, let no one separate." — Matthew 19:6',
+      '#countdown .mt-2 p:nth-child(2)': '✝ &nbsp; Angel Jasmine &amp; Jebas Godwin are Married &nbsp; ✝',
+      '.footer-date': '25 · June · 2026 · CSI Grace Church · Madhavaram, Chennai',
+      '.footer-copy': 'Designed with love & faith · Isaiah 54:10'
+    }
+  },
+  ta: {
+    pageTitle: 'Jebas weds Angel',
+    toggleLabel: 'Switch language to English',
+    items: {
+      '.peek-label': 'திருமண அழைப்பிதழ்',
+      '.peek-salutation': 'ஜெபமுள்ள இதயங்களுடன், இந்த மகிழ்வில் கலந்துகொள்ள அழைக்கிறோம்',
+      '.peek-date': '25 ஜூன் 2026<br>சி.எஸ்.ஐ கிரேஸ் தேவாலயம், மாதவரம்',
+      '.peek-verse': '"இக்காரியம் கர்த்தரால் வந்தது."',
+      '.intro-title': 'ஆசீர்வதிக்கப்பட்ட கொண்டாட்டம் காத்திருக்கிறது',
+      'nav a:nth-child(1)': 'ஆசீர்வாதம்',
+      'nav a:nth-child(2)': 'நிகழ்வுகள்',
+      'nav a:nth-child(3)': 'மணமக்கள்',
+      'nav a:nth-child(4)': 'வருகை உறுதி',
+      'nav a:nth-child(5)': 'விவரங்கள்',
+      'nav a:nth-child(6)': 'நேர எண்ணிக்கை',
+      '.scripture-banner': '"இக்காரியம் கர்த்தரால் வந்தது." — ஆதியாகமம் 24:50',
+      '.hero-date': 'ஜூன் மாதம் இருபத்தைந்தாம் நாள் · 2026',
+      '.hero-location': 'சி.எஸ்.ஐ கிரேஸ் தேவாலயம், மாதவரம், சென்னை',
+      '.scroll-hint span': 'கீழே',
+      '#blessing .section-label': 'அன்புடன் ஆசீர்வதிக்க அழைக்கிறோம்',
+      '.blessing-verse': '"இக்காரியம் கர்த்தரால் வந்தது."',
+      '.verse-ref': 'ஆதியாகமம் 24 : 50',
+      '#blessing .family-section-title::at(0)': '🤵 மணமகன் குடும்பம்',
+      '#blessing .family-section-title::at(1)': '👰 மணமகள் குடும்பம்',
+      '#blessing .family-section-title::at(2)': '🎉 வரவேற்பு நடத்தும் குடும்பம்',
+      '#blessing .family-card:nth-child(1) .family-role::at(0)': 'தந்தை வழி தாத்தா பாட்டி · பரங்குன்றம்',
+      '#blessing .family-card:nth-child(1) .family-sub:nth-of-type(1)::at(0)': 'ஓய்வு பெற்ற தலைமை ஆசிரியர்',
+      '#blessing .family-card:nth-child(1) .family-sub:nth-of-type(2)::at(0)': 'ஓய்வு பெற்ற தலைமை ஆசிரியை',
+      '#blessing .family-card:nth-child(2) .family-role::at(0)': 'தாய் வழி தாத்தா பாட்டி · மருதுபுரம்',
+      '#blessing .family-card:nth-child(3) .family-role::at(0)': 'மணமகனின் பெற்றோர்',
+      '#blessing .family-card:nth-child(3) .family-sub:nth-of-type(1)::at(0)': 'ஓய்வு பெற்ற தலைமை ஆசிரியர்',
+      '#blessing .family-card:nth-child(3) .family-sub:nth-of-type(2)::at(0)': 'டாடா தொடக்கப்பள்ளி, கீழ்சுரண்டை',
+      '#blessing .family-card:nth-child(4) .family-role::at(0)': 'மணமகன்',
+      '#blessing .family-card:nth-child(1) .family-role::at(1)': 'தந்தை வழி தாத்தா பாட்டி · குறிப்பன்குளம், நாசரேத்',
+      '#blessing .family-card:nth-child(2) .family-role::at(1)': 'தாய் வழி தாத்தா பாட்டி · அகப்பைகுளம்',
+      '#blessing .family-card:nth-child(3) .family-role::at(1)': 'மணமகளின் பெற்றோர்',
+      '#blessing .family-card:nth-child(4) .family-role::at(1)': 'மணமகள்',
+      '#blessing .family-card:nth-child(1) .family-role::at(2)': 'அன்புடன் அழைப்பவர்கள்',
+      '#blessing .family-card:nth-child(1) .family-sub[style]::at(0)': 'பிள்ளைகள்: V. கிளாஸ்டன் &amp; V. கிளாரா',
+      '#blessing .reveal[style*="text-align:center"] .family-role': 'திருமண ஆராதனை நடத்துபவர்',
+      '#blessing .reveal[style*="text-align:center"] .family-sub': 'சபை போதகர், சி.எஸ்.ஐ கிரேஸ் தேவாலயம், மாதவரம்',
+      '.couple-united': 'கிறிஸ்துவின் அன்பில் இணைகிறார்கள் · 25 · VI · 2026',
+      '#events .section-label': 'எங்களுடன் சேருங்கள்',
+      '#events .section-title': 'நிகழ்ச்சி நிரல்',
+      '.event-card:nth-child(1) .event-name': 'திருமண நாள்',
+      '.event-card:nth-child(1) .event-title': 'திருமண ஆராதனை',
+      '.event-card:nth-child(1) .event-detail': 'பெரியோர்களால் நிச்சயிக்கப்பட்ட இத்திருமணம், தேவனின் சந்நிதியிலும் சாட்சிகளின் முன்னிலும் திருமண ஆராதனையாக நடைபெறும்.<br><br><em style="color:var(--gold-light);font-size:0.88rem;">Rev. இம்மானுவேல் ஈஸ்டர் ராஜன் அவர்கள் நடத்தி வைக்கிறார்கள்<br>சபை போதகர், CSI Grace Church</em>',
+      '.event-card:nth-child(1) .event-time': 'வியாழன், 25 ஜூன் 2026 · மாலை 5:00 மணி முதல்<br>சி.எஸ்.ஐ கிரேஸ் தேவாலயம், மாதவரம், சென்னை – 60',
+      '.event-card:nth-child(2) .event-name': 'திருமண வரவேற்பு',
+      '.event-card:nth-child(2) .event-title': 'திருமண வரவேற்பு',
+      '.event-card:nth-child(2) .event-detail': 'திருமண ஆராதனைக்குப் பிறகு மணமக்களை ஆசீர்வதித்து வாழ்த்த அன்புடன் ஏற்பாடு செய்யப்பட்ட வரவேற்பு நிகழ்ச்சி.',
+      '.event-card:nth-child(2) .event-time': '25 ஜூன் 2026 · திருமண ஆராதனைக்குப் பிறகு<br>VAM மஹால் A/C<br>எண். 70, G.N.T ரோடு, எருக்கஞ்சேரி சிக்னல் அருகில்',
+      '.event-card:nth-child(3) .event-name': 'மாப்பிள்ளை வீட்டார் வரவேற்பு',
+      '.event-card:nth-child(3) .event-title': 'வரவேற்பு நிகழ்ச்சி',
+      '.event-card:nth-child(3) .event-detail': 'பரங்குன்றத்தில் மாப்பிள்ளை வீட்டார் நடத்தும் அன்பான வரவேற்பு; புதுமணத் தம்பதியை ஆசீர்வதித்து வாழ்த்தும் நிகழ்ச்சி.',
+      '.event-card:nth-child(3) .event-time': 'திங்கள், 29 ஜூன் 2026 · மாலை 5:00 மணி<br>DS திருமண மண்டபம்<br>பரங்குன்றம், தென்காசி',
+      '#couple .section-label': 'இரு இதயங்கள் · ஒரே ஆசீர்வாதம்',
+      '#couple .section-title': 'மணமக்கள்',
+      '.photo-placeholder-text::at(0)': 'மணமகன் புகைப்படம்<br>Portrait Format',
+      '.photo-placeholder-text::at(1)': 'மணமகள் புகைப்படம்<br>Portrait Format',
+      '.couple-bio .bio-subtitle::at(0)': 'மணமகன் · திரு. A. ஜன்ராஜன் செல்லையா அவர்களின் மகன்',
+      '.couple-bio .bio-text::at(0)': 'J. ஜெபாஸ் காட்வின் <strong style="color:var(--gold-light)">DECE. &amp; BE</strong> பட்டங்களைப் பெற்றவர்; <strong style="color:var(--gold-light)">RET Tech Pvt. Ltd, Porur</strong> நிறுவனத்தில் பணியாற்றுகிறார். பரங்குன்றத்தைச் சேர்ந்த அன்பான குடும்பத்தின் மகனாக, விசுவாசம், உழைப்பு, நேர்மை ஆகிய நற்பண்புகளுடன் வளர்ந்தவர்.<br><br>இன்று, தேவன் அருளிய வாழ்க்கைத் துணையுடன் கர்த்தரின் ஆசீர்வாதத்தில் புதிய இல்லற வாழ்வை தொடங்குகிறார்.',
+      '.couple-bio .bio-subtitle::at(1)': 'மணமகள் · திரு. E. ஜான்சன் சந்தோஷ்ராஜ் அவர்களின் மகள்',
+      '.couple-bio .bio-text::at(1)': 'J. ஏஞ்சல் ஜாஸ்மின் <strong style="color:var(--gold-light)">B.A., BEd., &amp; M.A.</strong> பட்டங்களைப் பெற்றவர்; <strong style="color:var(--gold-light)">Velankanni Group of Schools, Kodungaiyur, Chennai – 118</strong> பள்ளியில் பணியாற்றுகிறார். நாசரேத்தைச் சேர்ந்த அன்பும் விசுவாசமும் நிறைந்த குடும்பத்தின் மகளாக வளர்ந்தவர்.<br><br>இந்த பரிசுத்த நாளில், கிறிஸ்துவில் வேரூன்றிய இல்லற வாழ்வை அமைக்க கர்த்தரின் ஆசீர்வாதத்துடன் அடியெடுத்து வைக்கிறார்.',
+      '.romantic-quote': '"என் ஆத்துமா நேசிக்கிறவரை கண்டேன்."<span class="quote-attr">உன்னதப்பாட்டு 3 : 4</span>',
+      '#rsvp .section-label': 'உங்கள் வருகை வேண்டப்படுகிறது',
+      '#rsvp .section-title': 'தயவுசெய்து உறுதி செய்யுங்கள்',
+      '.rsvp-body': 'இந்த பரிசுத்த இணைப்பைக் கொண்டாட எங்களுடன் சேர்ந்து வருவது எங்களுக்கு பெரும் மகிழ்ச்சி. உங்கள் வருகையை உறுதிப்படுத்த குடும்பத்தாரை தொடர்பு கொள்ளவும்.',
+      '.rsvp-deadline': 'தயவுசெய்து பதிலளிக்க வேண்டிய நாள் · 15 ஜூன் 2026',
+      '#details .section-label': 'தேவையான விவரங்கள்',
+      '#details .section-title': 'உதவும் தகவல்கள்',
+      '.detail-card:nth-child(1) .detail-label': 'திருமண ஹேஷ்டேக்',
+      '.detail-card:nth-child(1) .detail-title': 'சமூக வலைதளம்',
+      '.detail-card:nth-child(1) .detail-text': 'உங்கள் புகைப்படங்களையும் நினைவுகளையும் பகிருங்கள்<br><span class="hashtag-big">#AngelJasmineWeds2026</span>',
+      '.detail-card:nth-child(2) .detail-label': 'வானிலை',
+      '.detail-card:nth-child(2) .detail-title': 'சென்னையில் ஜூன்',
+      '.detail-card:nth-child(2) .detail-text': 'வெப்பமும் ஈரப்பதமும் இருக்கும் — சுமார் 32–36°C. இலகுவான, காற்றோட்டமான உடைகள் பரிந்துரைக்கப்படுகின்றன. மாலை திருமண ஆராதனை 5:00 மணிக்கு தொடங்கும்.',
+      '.detail-card:nth-child(3) .detail-label': 'வரவேற்பு மண்டபம்',
+      '.detail-card:nth-child(3) .detail-title': 'VAM மஹால் A/C',
+      '.detail-card:nth-child(3) .detail-text': 'எண். 70, G.N.T ரோடு (Grand Northern Trunk Road), எருக்கஞ்சேரி சிக்னல் அருகில், சென்னை. ஏர் கண்டிஷன் மண்டபம். போதுமான பார்க்கிங் வசதி உள்ளது.',
+      '.detail-card:nth-child(4) .detail-label': 'உடை',
+      '.detail-card:nth-child(4) .detail-title': 'உடை வழிகாட்டி',
+      '.detail-card:nth-child(4) .detail-text': '<strong style="color:var(--gold-light)">தேவாலய ஆராதனை:</strong> மரியாதையான தேவாலய உடை<br><strong style="color:var(--gold-light)">வரவேற்பு:</strong> ஃபார்மல் / பாரம்பரிய உடை<br>சேலை, சுடிதார், சூட் அனைத்தும் வரவேற்கப்படுகின்றன. நிறத் தேர்வு: ஐவரி, தங்கம் &amp; பிளஷ்.',
+      '.detail-card:nth-child(5) .detail-label': 'வரும் வழி',
+      '.detail-card:nth-child(5) .detail-title': 'போக்குவரத்து',
+      '.detail-card:nth-child(5) .detail-text': 'சி.எஸ்.ஐ கிரேஸ் தேவாலயம், மாதவரம், சென்னை – 60. GNT ரோட்டில் எருக்கஞ்சேரி சிக்னல் அருகே VAM மஹால் உள்ளது — ஆட்டோ, கேப் &amp; பொது பேருந்து மூலம் எளிதாக வரலாம்.',
+      '.detail-card:nth-child(6) .detail-label': 'தொடர்பு',
+      '.detail-card:nth-child(6) .detail-title': 'எங்களை தொடர்பு கொள்ள',
+      '#countdown .section-label': 'கிறிஸ்துவில் இணைவு · 25 ஜூன் 2026',
+      '#countdown .section-title': 'திருமண நாளுக்கான நேர எண்ணிக்கை',
+      '#cd-label-days': 'நாட்கள்',
+      '#cd-label-hours': 'மணிநேரம்',
+      '#cd-label-minutes': 'நிமிடங்கள்',
+      '#cd-label-seconds': 'விநாடிகள்',
+      '#countdown .mt-2 p:nth-child(1)': '"தேவன் இணைத்ததை மனிதன் பிரிக்காதிருக்கக்கடவன்." — மத்தேயு 19:6',
+      '#countdown .mt-2 p:nth-child(2)': '✝ &nbsp; ஏஞ்சல் ஜாஸ்மின் &amp; ஜெபாஸ் காட்வின் கர்த்தரின் ஆசீர்வாதத்தில் இணைகிறார்கள் &nbsp; ✝',
+      '.footer-date': '25 · ஜூன் · 2026 · சி.எஸ்.ஐ கிரேஸ் தேவாலயம் · மாதவரம், சென்னை',
+      '.footer-copy': 'அன்பும் விசுவாசமும் கொண்டு வடிவமைக்கப்பட்டது · ஏசாயா 54:10'
+    }
+  }
+};
+
+function applyLanguage(lang, animate = true) {
+  currentLanguage = lang;
+  const pack = translations[lang];
+  const targets = [];
+
+  Object.entries(pack.items).forEach(([selector, value]) => {
+    let elements = [];
+    const indexed = selector.match(/^(.*)::at\((\d+)\)$/);
+    if (indexed) {
+      const all = document.querySelectorAll(indexed[1]);
+      const picked = all[Number(indexed[2])];
+      if (picked) elements = [picked];
+    } else {
+      elements = Array.from(document.querySelectorAll(selector));
+    }
+
+    elements.forEach(el => {
+      el.dataset.i18nActive = 'true';
+      targets.push([el, value]);
+    });
+  });
+
+  const update = () => {
+    document.documentElement.lang = lang === 'ta' ? 'ta' : 'en';
+    document.title = pack.pageTitle;
+    languageToggle.dataset.lang = lang;
+    languageToggle.setAttribute('aria-label', pack.toggleLabel);
+    languageToggle.title = 'ENG/தமிழ்';
+    targets.forEach(([el, value]) => { el.innerHTML = value; });
+    localStorage.setItem('invitationLanguage', lang);
+  };
+
+  if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update();
+    return;
+  }
+
+  document.body.classList.add('lang-transition');
+  window.setTimeout(() => {
+    update();
+    requestAnimationFrame(() => document.body.classList.remove('lang-transition'));
+  }, 120);
+}
+
+languageToggle.addEventListener('click', () => {
+  applyLanguage(currentLanguage === 'en' ? 'ta' : 'en');
+});
+
+applyLanguage(currentLanguage, false);
+
+// Opening envelope
+const envelopeIntro = document.getElementById('envelope-intro');
+const sealButton = document.getElementById('seal-button');
+document.body.classList.add('invite-locked');
+
+function openEnvelopeIntro() {
+  if (!envelopeIntro || envelopeIntro.classList.contains('is-open')) return;
+  requestMusicStart();
+  envelopeIntro.classList.add('is-open');
+  setTimeout(() => {
+    envelopeIntro.classList.add('is-complete');
+    document.body.classList.remove('invite-locked');
+    envelopeIntro.setAttribute('aria-hidden', 'true');
+  }, 2100);
+}
+
+if (sealButton) {
+  sealButton.addEventListener('click', openEnvelopeIntro);
+  sealButton.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openEnvelopeIntro();
+    }
+  });
+}
+
+// ── SCROLL PROGRESS (RAF throttled) ──
+const progressBar = document.getElementById('progress-bar');
+let rafScroll = null;
+function updateProgress() {
+  const s = document.documentElement.scrollTop;
+  const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  progressBar.style.width = (s / h * 100) + '%';
+  rafScroll = null;
+}
+window.addEventListener('scroll', () => {
+  if (!rafScroll) rafScroll = requestAnimationFrame(updateProgress);
+}, { passive: true });
+
+// ── SCROLL REVEALS (IntersectionObserver) ──
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const delay = parseFloat(e.target.style.transitionDelay || '0') * 1000;
+    setTimeout(() => e.target.classList.add('visible'), delay);
+    revealObs.unobserve(e.target); // fire once
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => revealObs.observe(r));
+
+// ── PARALLAX (RAF, desktop only) ──
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isDesktop = window.innerWidth > 768;
+
+if (!prefersReducedMotion && isDesktop) {
+  const cath = document.getElementById('hero-cathedral');
+  const cosmic = document.querySelector('.parallax-cosmic');
+  const parallaxText = document.querySelector('.parallax-text');
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    requestAnimationFrame(() => {
+      const sy = window.scrollY;
+      if (parallaxText) parallaxText.style.transform = `translate3d(0, ${sy * 0.28}px, 0)`;
+      if (cath)         cath.style.transform = `translate3d(-50%, ${sy * 0.09}px, 0)`;
+      if (cosmic)       cosmic.style.transform = `translate3d(0, ${sy * 0.06}px, 0)`;
+      ticking = false;
+    });
+    ticking = true;
+  }, { passive: true });
+}
+
+// ── ROSE PETALS (scroll-triggered, RAF-friendly) ──
+const petalContainer = document.getElementById('petals');
+const petalPaths = [
+  `<svg viewBox="0 0 20 28" xmlns="http://www.w3.org/2000/svg"><path d="M10,2 Q18,8 18,16 Q18,26 10,28 Q2,26 2,16 Q2,8 10,2 Z" fill="COLOR" opacity="0.72"/></svg>`,
+  `<svg viewBox="0 0 22 24" xmlns="http://www.w3.org/2000/svg"><path d="M11,1 Q20,4 20,12 Q20,22 11,24 Q4,20 3,12 Q2,4 11,1 Z" fill="COLOR" opacity="0.68"/></svg>`,
+  `<svg viewBox="0 0 18 20" xmlns="http://www.w3.org/2000/svg"><ellipse cx="9" cy="10" rx="8" ry="10" fill="COLOR" opacity="0.62" transform="rotate(-15,9,10)"/></svg>`
+];
+const blushColors = ['#E8D5D0','#D4A5A0','#C4A49E','#EDD5CC','#F0C8C0','rgba(201,168,76,0.25)'];
+const maxPetals = window.innerWidth < 600 ? 14 : 30; // fewer on mobile
+
+function createPetal() {
+  if (petalContainer.children.length >= maxPetals) return;
+  const el = document.createElement('div');
+  el.className = 'petal';
+  const color = blushColors[Math.floor(Math.random() * blushColors.length)];
+  const svg   = petalPaths[Math.floor(Math.random() * 3)].replace('COLOR', color);
+  const size  = 10 + Math.random() * 16;
+  const left  = Math.random() * 96;
+  const dur   = 7 + Math.random() * 7;
+  const delay = Math.random() * 1.5;
+  el.innerHTML = svg;
+  Object.assign(el.style, {
+    left: left + '%', width: size + 'px', height: size + 'px',
+    animationDuration: dur + 's',
+    animationDelay: delay + 's',
+  });
+  const svgEl = el.querySelector('svg');
+  if (svgEl) { svgEl.style.width = '100%'; svgEl.style.height = '100%'; }
+  petalContainer.appendChild(el);
+  setTimeout(() => el.remove(), (dur + delay + 1) * 1000);
+}
+
+// Ambient petals every 900ms
+if (!prefersReducedMotion) {
+  setInterval(() => {
+    if (!document.hidden && Math.random() > 0.45) createPetal();
+  }, 1050);
+
+  // Burst on scroll
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const now = window.scrollY;
+    if (Math.abs(now - lastScroll) > 60) {
+      lastScroll = now;
+      createPetal();
+      if (Math.random() > 0.6) createPetal();
+    }
+  }, { passive: true });
+}
+
+// ── COUNTDOWN (IST = UTC+5:30) ──
+const weddingDate = new Date('2026-06-25T05:00:00+05:30');
+
+function updateCountdown() {
+  const now  = new Date();
+  const diff = weddingDate - now;
+
+  if (diff <= 0) {
+    document.getElementById('cd-days').textContent    = '✝';
+    document.getElementById('cd-hours').textContent   = '✝';
+    document.getElementById('cd-minutes').textContent = '✝';
+    document.getElementById('cd-seconds').textContent = '✝';
+    document.querySelectorAll('.cd-label').forEach((el, i) => {
+      el.textContent = ['Blessed','United','Forever','Praise'][i] || '';
+    });
+    const verse = document.querySelector('#countdown .reveal.mt-2 p');
+    if (verse) {
+      verse.innerHTML = '"What God has joined together, let no one separate." — Matthew 19:6<br><br>' +
+        '<span style="font-family:\'Cinzel\',serif;font-size:0.72rem;letter-spacing:0.2em;color:var(--gold);">' +
+        '✝ &nbsp; ANGEL JASMINE &amp; JEBAS GODWIN ARE MARRIED &nbsp; ✝</span>';
+    }
+    clearInterval(cdInterval);
+    return;
+  }
+
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000)  / 60000);
+  const secs  = Math.floor((diff % 60000)    / 1000);
+
+  document.getElementById('cd-days').textContent    = String(days).padStart(2, '0');
+  document.getElementById('cd-hours').textContent   = String(hours).padStart(2, '0');
+  document.getElementById('cd-minutes').textContent = String(mins).padStart(2, '0');
+  document.getElementById('cd-seconds').textContent = String(secs).padStart(2, '0');
+}
+updateCountdown();
+const cdInterval = setInterval(updateCountdown, 1000);
+
+// ── STAR PARTICLES on canvas (IntersectionObserver-gated) ──
+const canvas = document.getElementById('countdown-canvas');
+const ctx    = canvas.getContext('2d');
+let stars = [], rafStar = null, starActive = false;
+let canvasW = 0, canvasH = 0;
+const STAR_COUNT = window.innerWidth < 600 ? 42 : 96;
+
+function resizeCanvas() {
+  const sect = document.getElementById('countdown');
+  const rect = sect.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+  canvasW = Math.max(1, rect.width);
+  canvasH = Math.max(1, rect.height);
+  canvas.width  = Math.round(canvasW * dpr);
+  canvas.height = Math.round(canvasH * dpr);
+  canvas.style.width = canvasW + 'px';
+  canvas.style.height = canvasH + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function initStars() {
+  stars = Array.from({ length: STAR_COUNT }, () => ({
+    x: Math.random() * canvasW,
+    y: Math.random() * canvasH,
+    r: 0.3 + Math.random() * 1.4,
+    o: 0.2 + Math.random() * 0.75,
+    speed: 0.002 + Math.random() * 0.007,
+    phase: Math.random() * Math.PI * 2
+  }));
+}
+
+function drawStars(t) {
+  if (!starActive) { rafStar = null; return; }
+  ctx.clearRect(0, 0, canvasW, canvasH);
+  stars.forEach(s => {
+    const op = s.o * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,245,200,${op.toFixed(2)})`;
+    ctx.fill();
+    if (op > 0.72) {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r * 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201,168,76,${(op * 0.18).toFixed(2)})`;
+      ctx.fill();
+    }
+  });
+  rafStar = requestAnimationFrame(drawStars);
+}
+
+// Only run canvas animation when visible
+const cdSection = document.getElementById('countdown');
+const starObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    starActive = e.isIntersecting;
+    if (starActive && !rafStar) rafStar = requestAnimationFrame(drawStars);
+  });
+}, { threshold: 0.05 });
+
+resizeCanvas(); initStars();
+starObs.observe(cdSection);
+
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { resizeCanvas(); initStars(); }, 200);
+}, { passive: true });
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && rafStar) {
+    cancelAnimationFrame(rafStar);
+    rafStar = null;
+  } else if (!document.hidden && starActive && !rafStar) {
+    rafStar = requestAnimationFrame(drawStars);
+  }
+});
+
+// ── HERO STAR TWINKLE ──
+if (!prefersReducedMotion) {
+  const styleEl = document.createElement('style');
+  styleEl.textContent = `@keyframes starTwinkle { 0%,100%{opacity:var(--sto,0.8)} 50%{opacity:0.08} }`;
+  document.head.appendChild(styleEl);
+  document.querySelectorAll('#star-field circle').forEach(s => {
+    const op = parseFloat(s.getAttribute('opacity') || '0.8');
+    s.style.setProperty('--sto', op);
+    s.style.animation = `starTwinkle ${1.8 + Math.random() * 3}s ${Math.random() * 4}s ease-in-out infinite`;
+  });
+}
+
+// ── MUSIC TOGGLE ──
+const backgroundTracks = ['assets/showers-of-blessing-sax.mp3'];
+let musicOn = false;
+let currentTrack = 0;
+let musicWanted = true;
+let fadeFrame = null;
+const musicBtn = document.getElementById('music-btn');
+const bgMusic = new Audio(backgroundTracks[currentTrack]);
+bgMusic.preload = 'auto';
+bgMusic.loop = true;
+bgMusic.volume = 0;
+const targetMusicVolume = 0.42;
+
+function updateMusicButton(isPlaying) {
+  musicOn = isPlaying;
+  musicBtn.textContent = isPlaying ? '\u266B' : '\u266A';
+  musicBtn.classList.toggle('is-playing', isPlaying);
+  musicBtn.classList.toggle('is-loading', musicWanted && !isPlaying);
+  musicBtn.setAttribute('aria-pressed', String(isPlaying));
+  musicBtn.setAttribute('aria-label', isPlaying ? 'Pause background music' : 'Play background music');
+  musicBtn.title = isPlaying ? 'Pause background music' : 'Tap to play background music';
+}
+
+function loadTrack(index) {
+  currentTrack = (index + backgroundTracks.length) % backgroundTracks.length;
+  bgMusic.src = backgroundTracks[currentTrack];
+  bgMusic.load();
+}
+
+function fadeMusic(toVolume, duration = 1600) {
+  if (fadeFrame) cancelAnimationFrame(fadeFrame);
+  const fromVolume = bgMusic.volume;
+  const started = performance.now();
+  const step = now => {
+    const progress = Math.min(1, (now - started) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    bgMusic.volume = fromVolume + (toVolume - fromVolume) * eased;
+    if (progress < 1) {
+      fadeFrame = requestAnimationFrame(step);
+    } else {
+      fadeFrame = null;
+      bgMusic.volume = toVolume;
+    }
+  };
+  fadeFrame = requestAnimationFrame(step);
+}
+
+async function requestMusicStart() {
+  if (!musicWanted || musicOn) return;
+  musicBtn.classList.add('is-loading');
+  try {
+    bgMusic.volume = Math.min(bgMusic.volume, 0.02);
+    await bgMusic.play();
+    fadeMusic(targetMusicVolume, 1800);
+    updateMusicButton(true);
+  } catch (error) {
+    updateMusicButton(false);
+    musicBtn.classList.add('is-loading');
+    musicBtn.title = 'Tap anywhere to start background music';
+    console.warn('Background music could not start:', error);
+  } finally {
+    if (musicOn) musicBtn.classList.remove('is-loading');
+  }
+}
+
+musicBtn.addEventListener('click', () => {
+  if (musicOn) {
+    musicWanted = false;
+    fadeMusic(0, 500);
+    setTimeout(() => bgMusic.pause(), 520);
+    updateMusicButton(false);
+    return;
+  }
+  musicWanted = true;
+  requestMusicStart();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (fadeFrame) cancelAnimationFrame(fadeFrame);
+    fadeFrame = null;
+    return;
+  }
+  if (musicWanted && !musicOn) requestMusicStart();
+});
+
+bgMusic.addEventListener('ended', () => {
+  loadTrack(currentTrack + 1);
+  if (musicWanted) requestMusicStart();
+});
+
+bgMusic.addEventListener('error', () => {
+  console.warn('Background music failed to load:', bgMusic.currentSrc || bgMusic.src);
+  if (!musicOn || backgroundTracks.length < 2) return;
+  loadTrack(currentTrack + 1);
+  requestMusicStart();
+});
+
+updateMusicButton(false);
+
+// ── SMOOTH NAV ──
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ── INITIAL HERO REVEALS ──
+setTimeout(() => {
+  document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 120 + i * 180);
+  });
+}, 250);
+
+
+</script>
+</body>
+</html>
